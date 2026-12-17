@@ -51,8 +51,9 @@ if (!db.prepare('SELECT id FROM site_state WHERE id=1').get()) {
 
 const adminEmail = process.env.ADMIN_EMAIL?.trim().toLowerCase();
 const adminPassword = process.env.ADMIN_PASSWORD;
-if (adminEmail && adminPassword && !db.prepare('SELECT id FROM admins LIMIT 1').get()) {
-  db.prepare('INSERT INTO admins (email, password_hash) VALUES (?, ?)').run(adminEmail, bcrypt.hashSync(adminPassword, 12));
+if (adminEmail && adminPassword) {
+  db.prepare('INSERT INTO admins (email, password_hash) VALUES (?, ?) ON CONFLICT(email) DO UPDATE SET password_hash=excluded.password_hash')
+    .run(adminEmail, bcrypt.hashSync(adminPassword, 12));
 }
 if (process.env.NODE_ENV === 'production' && (!process.env.JWT_SECRET || !adminEmail || !adminPassword)) {
   throw new Error('Production requires JWT_SECRET, ADMIN_EMAIL, and ADMIN_PASSWORD.');
