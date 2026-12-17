@@ -41,7 +41,8 @@ router.get('/:id', (req,res,next) => {
   }
   res.type(upload.mime_type);
   res.set('X-Content-Type-Options','nosniff');
-  res.set('Cache-Control', isPublic ? 'public, max-age=300' : 'private, no-store');
+  // Upload URLs are generated with a fresh UUID on every replacement, so public files can be cached long-term.
+  res.set('Cache-Control', isPublic ? 'public, max-age=31536000, immutable' : 'private, no-store');
   if (!upload.mime_type.startsWith('image/') && upload.mime_type !== 'application/pdf') res.attachment(upload.original_name);
   return res.sendFile(path.join(uploadDir, upload.disk_name), error => { if (error && !res.headersSent) next(error); });
 });
