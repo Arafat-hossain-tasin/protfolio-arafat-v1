@@ -1,0 +1,38 @@
+{
+  "name": "arafat-hossain-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
+  "scripts": {
+    "dev": "node --watch server/index.js",
+    "start": "node server/index.js",
+    "dev:server": "node --watch server/index.js",
+    "build:lanyard": "esbuild public/js/lanyard-entry.jsx --bundle --outfile=public/js/lanyard.bundle.js --jsx=automatic --format=iife --target=es2020",
+    "build:widgets": "esbuild public/js/widgets-entry.jsx --bundle --outfile=public/js/widgets.bundle.js --jsx=automatic --format=iife --target=es2020"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "better-sqlite3": "^13.2.0",
+    "cors": "^2.8.6",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "express-validator": "^7.3.2",
+    "gsap": "^3.15.1",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "multer": "^2.5.0",
+    "nodemailer": "^10.6.7",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "three": "^0.181.0"
+  },
+  "devDependencies": {
+    "esbuild": "^0.27.0"
+  },
+  "predev": "npm run build:lanyard && npm run build:widgets",
+  "prestart": "npm run build:lanyard && npm run build:widgets"
+}

@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.DS_Store
+*.local
+
+.env
+.env.*
+!.env.example
+data/*.sqlite
+data/*.sqlite-*
+storage/uploads/*
+!storage/uploads/.gitkeep
