@@ -704,6 +704,7 @@ const stepSimulation = (sim, dt, physics, time) => {
 const Lanyard = ({
   frontImage,
   backImage,
+  portraitImage = '/assets/arafat-hossain.jpg',
   imageFit = 'cover',
   cardColor = '#ffffff',
   orientation = 'portrait',
@@ -732,6 +733,7 @@ const Lanyard = ({
   settingsRef.current = {
     frontImage,
     backImage,
+    portraitImage,
     imageFit: imageFit === 'contain' ? 'contain' : 'cover',
     cardColor,
     orientation: orientation === 'landscape' ? 'landscape' : 'portrait',
@@ -820,9 +822,7 @@ const Lanyard = ({
       normalMap: grain,
       normalScale: new THREE.Vector2(0.06, 0.06)
     });
-    const portraitTexture = new THREE.TextureLoader().load('/assets/arafat-hossain.jpg');
-    portraitTexture.colorSpace = THREE.SRGBColorSpace;
-    const portraitMaterial = new THREE.MeshBasicMaterial({ map: portraitTexture });
+    const portraitMaterial = new THREE.MeshBasicMaterial();
     const backMaterial = new THREE.MeshPhysicalMaterial({
       map: backTexture,
       normalMap: grain,
@@ -849,6 +849,25 @@ const Lanyard = ({
     const portraitMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.7333, 0.9643), portraitMaterial);
     portraitMesh.position.set(0, 0.2526, 0.001);
     frontMesh.add(portraitMesh);
+    let activePortraitTexture = null;
+    let appliedPortraitImage = '';
+    let portraitRequest = 0;
+    const loadPortrait = url => {
+      if (!url) return;
+      const request = ++portraitRequest;
+      new THREE.TextureLoader().load(url, texture => {
+        if (request !== portraitRequest) {
+          texture.dispose();
+          return;
+        }
+        texture.colorSpace = THREE.SRGBColorSpace;
+        const previous = activePortraitTexture;
+        activePortraitTexture = texture;
+        portraitMaterial.map = texture;
+        portraitMaterial.needsUpdate = true;
+        previous?.dispose();
+      });
+    };
     const backMesh = new THREE.Mesh(undefined, backMaterial);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_RADIUS, RING_TUBE, 18, 72), metalMaterial);
     ring.rotation.y = Math.PI / 2 - 0.7;
@@ -890,6 +909,10 @@ const Lanyard = ({
 
     const paintFaces = () => {
       const s = settingsRef.current;
+      if (s.portraitImage && s.portraitImage !== appliedPortraitImage) {
+        appliedPortraitImage = s.portraitImage;
+        loadPortrait(s.portraitImage);
+      }
       const color = parseColor(s.cardColor, [1, 1, 1]);
       const width = FACE_WIDTH;
       const height = Math.round((FACE_WIDTH * layout.height) / layout.width);
@@ -1275,6 +1298,7 @@ const Lanyard = ({
 
     return () => {
       alive = false;
+      portraitRequest++;
       cancelAnimationFrame(raf);
       applyRef.current = null;
       resizeObserver.disconnect();
@@ -1288,7 +1312,7 @@ const Lanyard = ({
       canvas.removeEventListener('touchstart', onTouchStart);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
       [frontMaterial, backMaterial, portraitMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
-      portraitTexture.dispose();
+      activePortraitTexture?.dispose();
       portraitMesh.geometry.dispose();
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
       environment.dispose();

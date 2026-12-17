@@ -54847,6 +54847,7 @@ if (foilStrength > 0.0) {
   var Lanyard = ({
     frontImage,
     backImage,
+    portraitImage = "/assets/arafat-hossain.jpg",
     imageFit = "cover",
     cardColor = "#ffffff",
     orientation = "portrait",
@@ -54874,6 +54875,7 @@ if (foilStrength > 0.0) {
     settingsRef.current = {
       frontImage,
       backImage,
+      portraitImage,
       imageFit: imageFit === "contain" ? "contain" : "cover",
       cardColor,
       orientation: orientation === "landscape" ? "landscape" : "portrait",
@@ -54956,9 +54958,7 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
         normalMap: grain,
         normalScale: new Vector2(0.06, 0.06)
       });
-      const portraitTexture = new TextureLoader().load("/assets/arafat-hossain.jpg");
-      portraitTexture.colorSpace = SRGBColorSpace;
-      const portraitMaterial = new MeshBasicMaterial({ map: portraitTexture });
+      const portraitMaterial = new MeshBasicMaterial();
       const backMaterial = new MeshPhysicalMaterial({
         map: backTexture,
         normalMap: grain,
@@ -54984,6 +54984,25 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
       const portraitMesh = new Mesh(new PlaneGeometry(0.7333, 0.9643), portraitMaterial);
       portraitMesh.position.set(0, 0.2526, 1e-3);
       frontMesh.add(portraitMesh);
+      let activePortraitTexture = null;
+      let appliedPortraitImage = "";
+      let portraitRequest = 0;
+      const loadPortrait = (url) => {
+        if (!url) return;
+        const request = ++portraitRequest;
+        new TextureLoader().load(url, (texture) => {
+          if (request !== portraitRequest) {
+            texture.dispose();
+            return;
+          }
+          texture.colorSpace = SRGBColorSpace;
+          const previous = activePortraitTexture;
+          activePortraitTexture = texture;
+          portraitMaterial.map = texture;
+          portraitMaterial.needsUpdate = true;
+          previous?.dispose();
+        });
+      };
       const backMesh = new Mesh(void 0, backMaterial);
       const ring = new Mesh(new TorusGeometry(RING_RADIUS, RING_TUBE, 18, 72), metalMaterial);
       ring.rotation.y = Math.PI / 2 - 0.7;
@@ -55021,6 +55040,10 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
       const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
       const paintFaces = () => {
         const s = settingsRef.current;
+        if (s.portraitImage && s.portraitImage !== appliedPortraitImage) {
+          appliedPortraitImage = s.portraitImage;
+          loadPortrait(s.portraitImage);
+        }
         const color = parseColor(s.cardColor, [1, 1, 1]);
         const width = FACE_WIDTH;
         const height = Math.round(FACE_WIDTH * layout.height / layout.width);
@@ -55379,6 +55402,7 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
       resize();
       return () => {
         alive = false;
+        portraitRequest++;
         cancelAnimationFrame(raf);
         applyRef.current = null;
         resizeObserver.disconnect();
@@ -55392,7 +55416,7 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
         canvas.removeEventListener("touchstart", onTouchStart);
         [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach((mesh) => mesh.geometry?.dispose());
         [frontMaterial, backMaterial, portraitMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach((material) => material.dispose());
-        portraitTexture.dispose();
+        activePortraitTexture?.dispose();
         portraitMesh.geometry.dispose();
         [frontTexture, backTexture, strapTexture, grain, weave].forEach((texture) => texture.dispose());
         environment.dispose();
@@ -55407,7 +55431,33 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
   // public/js/lanyard-entry.jsx
   var import_jsx_runtime2 = __toESM(require_jsx_runtime(), 1);
   var root = document.getElementById("lanyard-root");
-  if (root) (0, import_client.createRoot)(root).render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Lanyard_default, { frontImage: "/assets/id-card-front.svg", backImage: "/assets/id-card-back.svg", strapColor: "#352047", strapWidth: 0.7, metal: "silver", orientation: "portrait", anchor: "right", size: 0.56, strapLength: 0.24, gravity: 0.42, damping: 0.76, elasticity: 0.56, breeze: 0.08, interactive: true, intro: true }));
+  if (root) {
+    const reactRoot = (0, import_client.createRoot)(root);
+    const cardProps = {
+      frontImage: "/assets/id-card-front.svg",
+      backImage: "/assets/id-card-back.svg",
+      portraitImage: "/assets/arafat-hossain.jpg",
+      strapColor: "#352047",
+      strapWidth: 0.7,
+      metal: "silver",
+      orientation: "portrait",
+      anchor: "right",
+      size: 0.56,
+      strapLength: 0.24,
+      gravity: 0.42,
+      damping: 0.76,
+      elasticity: 0.56,
+      breeze: 0.08,
+      interactive: true,
+      intro: true
+    };
+    reactRoot.render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Lanyard_default, { ...cardProps }));
+    fetch("/api/site", { cache: "no-store" }).then((response) => response.ok ? response.json() : null).then((data) => {
+      const imageUrl = data?.profile?.imageUrl;
+      if (imageUrl) reactRoot.render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Lanyard_default, { ...cardProps, portraitImage: imageUrl }));
+    }).catch(() => {
+    });
+  }
 })();
 /*! Bundled license information:
 
