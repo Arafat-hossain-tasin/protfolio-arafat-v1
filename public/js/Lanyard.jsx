@@ -820,6 +820,9 @@ const Lanyard = ({
       normalMap: grain,
       normalScale: new THREE.Vector2(0.06, 0.06)
     });
+    const portraitTexture = new THREE.TextureLoader().load('/assets/arafat-hossain.jpg');
+    portraitTexture.colorSpace = THREE.SRGBColorSpace;
+    const portraitMaterial = new THREE.MeshBasicMaterial({ map: portraitTexture });
     const backMaterial = new THREE.MeshPhysicalMaterial({
       map: backTexture,
       normalMap: grain,
@@ -843,6 +846,9 @@ const Lanyard = ({
     const cardGroup = new THREE.Group();
     const bodyMesh = new THREE.Mesh(undefined, edgeMaterial);
     const frontMesh = new THREE.Mesh(undefined, frontMaterial);
+    const portraitMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.7333, 0.9643), portraitMaterial);
+    portraitMesh.position.set(0, 0.2526, 0.001);
+    frontMesh.add(portraitMesh);
     const backMesh = new THREE.Mesh(undefined, backMaterial);
     const ring = new THREE.Mesh(new THREE.TorusGeometry(RING_RADIUS, RING_TUBE, 18, 72), metalMaterial);
     ring.rotation.y = Math.PI / 2 - 0.7;
@@ -1281,7 +1287,9 @@ const Lanyard = ({
       canvas.removeEventListener('lostpointercapture', onPointerUp);
       canvas.removeEventListener('touchstart', onTouchStart);
       [bodyMesh, frontMesh, backMesh, ring, clampMesh, eyelet, band].forEach(mesh => mesh.geometry?.dispose());
-      [frontMaterial, backMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
+      [frontMaterial, backMaterial, portraitMaterial, edgeMaterial, metalMaterial, bandMaterial].forEach(material => material.dispose());
+      portraitTexture.dispose();
+      portraitMesh.geometry.dispose();
       [frontTexture, backTexture, strapTexture, grain, weave].forEach(texture => texture.dispose());
       environment.dispose();
       renderer.dispose();
