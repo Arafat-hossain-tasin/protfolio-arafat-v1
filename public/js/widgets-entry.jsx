@@ -87,5 +87,6 @@ dataPromise.then(data => {
   document.querySelectorAll('[data-project-grid]').forEach(el => createRoot(el).render(<ProjectGrid projects={projects} />));
   document.querySelectorAll('[data-folder-grid]').forEach(el => createRoot(el).render(<ResourceFolders data={data} />));
   const count=document.querySelector('[data-project-count]'); if(count){const total=Math.max(1,projects.length);count.textContent=`${total} featured project${total===1?'':'s'}`;}
+  window.dispatchEvent(new Event('portfolio:content-ready'));
 });
 

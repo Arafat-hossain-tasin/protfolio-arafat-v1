@@ -31810,6 +31810,7 @@ void main() {
       const total = Math.max(1, projects.length);
       count.textContent = `${total} featured project${total === 1 ? "" : "s"}`;
     }
+    window.dispatchEvent(new Event("portfolio:content-ready"));
   });
 })();
 /*! Bundled license information:

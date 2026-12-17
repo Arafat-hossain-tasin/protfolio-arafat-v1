@@ -1,0 +1,16 @@
+.preloader-active{overflow:hidden}
+.site-preloader{position:fixed;inset:0;z-index:10000;display:grid;align-content:center;justify-items:center;gap:16px;background:radial-gradient(ellipse at 50% 45%,#221432 0,#100a19 40%,#080611 78%);color:#eee5fb;transition:opacity .5s ease,visibility .5s ease}
+.preloader-mark{position:relative;width:min(250px,62vw);overflow:hidden;filter:drop-shadow(0 0 22px #bd91ff4a)}
+.preloader-mark img{display:block;width:100%;height:auto;clip-path:inset(0 100% 0 0);animation:signature-reveal 1s cubic-bezier(.7,0,.2,1) forwards}
+.preloader-mark>span{position:absolute;top:14%;bottom:14%;left:0;width:2px;background:#eadbff;box-shadow:0 0 18px 4px #c6a0ff;animation:signature-sweep 1s cubic-bezier(.7,0,.2,1) forwards}
+.site-preloader>p{margin:3px 0 0;font:10px var(--mono);letter-spacing:.18em;color:#c9b5e1}.site-preloader>p i{color:#c49cff;font-style:normal}
+.preloader-track{width:min(230px,58vw);height:2px;overflow:hidden;background:#ffffff20}.preloader-track span{display:block;width:0;height:100%;background:linear-gradient(90deg,#9162cc,#e3caff);box-shadow:0 0 12px #c6a0ff;transition:width .45s ease}
+.site-preloader>small{font:10px var(--mono);color:#92819f;letter-spacing:.04em}
+.site-preloader.is-leaving{opacity:0;visibility:hidden;clip-path:inset(0 0 100% 0);transition:clip-path .85s cubic-bezier(.77,0,.18,1),opacity .45s ease,visibility .85s}
+.home-entering #main{animation:hero-arrive .8s cubic-bezier(.2,.75,.25,1) both}
+.home-entering .topbar{animation:header-arrive .65s .12s ease both}
+@keyframes signature-reveal{to{clip-path:inset(0)}}
+@keyframes signature-sweep{0%{left:0;opacity:1}90%{opacity:1}100%{left:100%;opacity:0}}
+@keyframes hero-arrive{from{opacity:0;transform:translateY(24px) scale(.99);filter:blur(5px)}to{opacity:1;transform:none;filter:none}}
+@keyframes header-arrive{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.site-preloader,.preloader-mark img,.preloader-mark>span,.home-entering #main,.home-entering .topbar{animation:none!important;transition-duration:.01ms!important}.preloader-mark img{clip-path:none}}

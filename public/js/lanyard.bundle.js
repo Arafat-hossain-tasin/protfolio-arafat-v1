@@ -55483,7 +55483,7 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
       const uploadedPortrait = imageUrl && imageUrl !== "/assets/arafat-hossain.jpg" ? imageUrl : "";
       reactRoot.render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Lanyard_default, { ...cardProps, portraitImage: uploadedPortrait }));
     }).catch(() => {
-    });
+    }).finally(() => requestAnimationFrame(() => requestAnimationFrame(() => window.dispatchEvent(new Event("portfolio:card-ready")))));
   }
 })();
 /*! Bundled license information:

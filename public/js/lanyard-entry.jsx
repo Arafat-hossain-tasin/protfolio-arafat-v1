@@ -30,5 +30,6 @@ if (root) {
       const uploadedPortrait = imageUrl && imageUrl !== '/assets/arafat-hossain.jpg' ? imageUrl : '';
       reactRoot.render(<Lanyard {...cardProps} portraitImage={uploadedPortrait} />);
     })
-    .catch(() => {});
+    .catch(() => {})
+    .finally(() => requestAnimationFrame(() => requestAnimationFrame(() => window.dispatchEvent(new Event('portfolio:card-ready')))));
 }
