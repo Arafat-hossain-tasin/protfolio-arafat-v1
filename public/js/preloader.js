@@ -18,10 +18,11 @@
   const finish = () => {
     if (finished) return;
     finished = true;
-    const wait = Math.max(0, 1050 - (performance.now() - start));
+    const wait = Math.max(0, 3100 - (performance.now() - start));
     window.setTimeout(() => {
       document.body.classList.remove('preloader-active');
       document.body.classList.add('home-entering');
+      window.dispatchEvent(new Event('portfolio:preloader-done'));
       loader.classList.add('is-leaving');
       window.setTimeout(() => loader.remove(), 950);
       window.setTimeout(() => document.body.classList.remove('home-entering'), 1100);
@@ -32,5 +33,5 @@
   window.addEventListener('portfolio:content-ready', () => markReady('content'), { once: true });
   window.addEventListener('portfolio:card-ready', () => markReady('card'), { once: true });
   window.addEventListener('load', () => markReady('assets'), { once: true });
-  window.setTimeout(finish, 4800);
+  window.setTimeout(finish, 4100);
 })();
