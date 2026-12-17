@@ -54847,7 +54847,7 @@ if (foilStrength > 0.0) {
   var Lanyard = ({
     frontImage,
     backImage,
-    portraitImage = "/assets/arafat-hossain.jpg",
+    portraitImage = "",
     imageFit = "cover",
     cardColor = "#ffffff",
     orientation = "portrait",
@@ -55462,7 +55462,7 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
     const cardProps = {
       frontImage: "/assets/id-card-front.svg",
       backImage: "/assets/id-card-back.svg",
-      portraitImage: "/assets/arafat-hossain.jpg",
+      portraitImage: "",
       strapColor: "#352047",
       strapWidth: 0.7,
       metal: "silver",
@@ -55480,7 +55480,8 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
     reactRoot.render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Lanyard_default, { ...cardProps }));
     fetch("/api/site", { cache: "no-store" }).then((response) => response.ok ? response.json() : null).then((data) => {
       const imageUrl = data?.profile?.imageUrl;
-      if (imageUrl) reactRoot.render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Lanyard_default, { ...cardProps, portraitImage: imageUrl }));
+      const uploadedPortrait = imageUrl && imageUrl !== "/assets/arafat-hossain.jpg" ? imageUrl : "";
+      reactRoot.render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Lanyard_default, { ...cardProps, portraitImage: uploadedPortrait }));
     }).catch(() => {
     });
   }

@@ -7,7 +7,7 @@ if (root) {
   const cardProps = {
     frontImage: '/assets/id-card-front.svg',
     backImage: '/assets/id-card-back.svg',
-    portraitImage: '/assets/arafat-hossain.jpg',
+    portraitImage: '',
     strapColor: '#352047',
     strapWidth: 0.7,
     metal: 'silver',
@@ -27,7 +27,8 @@ if (root) {
     .then(response => response.ok ? response.json() : null)
     .then(data => {
       const imageUrl = data?.profile?.imageUrl;
-      if (imageUrl) reactRoot.render(<Lanyard {...cardProps} portraitImage={imageUrl} />);
+      const uploadedPortrait = imageUrl && imageUrl !== '/assets/arafat-hossain.jpg' ? imageUrl : '';
+      reactRoot.render(<Lanyard {...cardProps} portraitImage={uploadedPortrait} />);
     })
     .catch(() => {});
 }

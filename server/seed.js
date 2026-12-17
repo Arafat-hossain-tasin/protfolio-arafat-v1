@@ -24,7 +24,7 @@ export const seed = {
   profile: {
     name: 'Md Arafat Hossain', designation: 'Full-Stack Developer · FDE Mindset',
     intro: 'I approach software with an FDE mindset: understand the real problem, build end-to-end, and work closely with people to ship useful solutions. I bring a year of competitive programming practice to every challenge.',
-    email: '', phone: '', location: '', website: '', linkedin: '', github: '', cvUrl: '', cvIsSample: false, imageUrl: '/assets/arafat-hossain.jpg',
+    email: '', phone: '', location: '', website: '', linkedin: '', github: '', cvUrl: '', cvIsSample: false, imageUrl: '',
   },
   content: [
     ...sections.filter(({ id }) => id === 'about').map(({ id }) => ({

@@ -704,7 +704,7 @@ const stepSimulation = (sim, dt, physics, time) => {
 const Lanyard = ({
   frontImage,
   backImage,
-  portraitImage = '/assets/arafat-hossain.jpg',
+  portraitImage = '',
   imageFit = 'cover',
   cardColor = '#ffffff',
   orientation = 'portrait',
