@@ -54981,7 +54981,22 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
       const cardGroup = new Group();
       const bodyMesh = new Mesh(void 0, edgeMaterial);
       const frontMesh = new Mesh(void 0, frontMaterial);
-      const portraitMesh = new Mesh(new PlaneGeometry(0.7333, 0.9643), portraitMaterial);
+      const portraitWidth = 0.7333;
+      const portraitHeight = 0.9643;
+      const portraitShape = new Shape();
+      traceRoundedRect(portraitShape, -portraitWidth / 2, -portraitHeight / 2, portraitWidth, portraitHeight, 0.055);
+      const portraitGeometry = new ShapeGeometry(portraitShape, 24);
+      const portraitPositions = portraitGeometry.getAttribute("position");
+      const portraitUvs = portraitGeometry.getAttribute("uv");
+      for (let i = 0; i < portraitPositions.count; i++) {
+        portraitUvs.setXY(
+          i,
+          (portraitPositions.getX(i) + portraitWidth / 2) / portraitWidth,
+          (portraitPositions.getY(i) + portraitHeight / 2) / portraitHeight
+        );
+      }
+      portraitUvs.needsUpdate = true;
+      const portraitMesh = new Mesh(portraitGeometry, portraitMaterial);
       portraitMesh.position.set(0, 0.2526, 1e-3);
       frontMesh.add(portraitMesh);
       let activePortraitTexture = null;
@@ -54996,6 +55011,17 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
             return;
           }
           texture.colorSpace = SRGBColorSpace;
+          texture.wrapS = ClampToEdgeWrapping;
+          texture.wrapT = ClampToEdgeWrapping;
+          const imageAspect = texture.image.width / texture.image.height;
+          const frameAspect = portraitWidth / portraitHeight;
+          if (imageAspect > frameAspect) {
+            texture.repeat.set(frameAspect / imageAspect, 1);
+            texture.offset.set((1 - texture.repeat.x) / 2, 0);
+          } else {
+            texture.repeat.set(1, imageAspect / frameAspect);
+            texture.offset.set(0, (1 - texture.repeat.y) / 2);
+          }
           const previous = activePortraitTexture;
           activePortraitTexture = texture;
           portraitMaterial.map = texture;

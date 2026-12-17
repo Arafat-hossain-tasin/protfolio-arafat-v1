@@ -846,7 +846,22 @@ const Lanyard = ({
     const cardGroup = new THREE.Group();
     const bodyMesh = new THREE.Mesh(undefined, edgeMaterial);
     const frontMesh = new THREE.Mesh(undefined, frontMaterial);
-    const portraitMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.7333, 0.9643), portraitMaterial);
+    const portraitWidth = 0.7333;
+    const portraitHeight = 0.9643;
+    const portraitShape = new THREE.Shape();
+    traceRoundedRect(portraitShape, -portraitWidth / 2, -portraitHeight / 2, portraitWidth, portraitHeight, 0.055);
+    const portraitGeometry = new THREE.ShapeGeometry(portraitShape, 24);
+    const portraitPositions = portraitGeometry.getAttribute('position');
+    const portraitUvs = portraitGeometry.getAttribute('uv');
+    for (let i = 0; i < portraitPositions.count; i++) {
+      portraitUvs.setXY(
+        i,
+        (portraitPositions.getX(i) + portraitWidth / 2) / portraitWidth,
+        (portraitPositions.getY(i) + portraitHeight / 2) / portraitHeight
+      );
+    }
+    portraitUvs.needsUpdate = true;
+    const portraitMesh = new THREE.Mesh(portraitGeometry, portraitMaterial);
     portraitMesh.position.set(0, 0.2526, 0.001);
     frontMesh.add(portraitMesh);
     let activePortraitTexture = null;
@@ -861,6 +876,17 @@ const Lanyard = ({
           return;
         }
         texture.colorSpace = THREE.SRGBColorSpace;
+        texture.wrapS = THREE.ClampToEdgeWrapping;
+        texture.wrapT = THREE.ClampToEdgeWrapping;
+        const imageAspect = texture.image.width / texture.image.height;
+        const frameAspect = portraitWidth / portraitHeight;
+        if (imageAspect > frameAspect) {
+          texture.repeat.set(frameAspect / imageAspect, 1);
+          texture.offset.set((1 - texture.repeat.x) / 2, 0);
+        } else {
+          texture.repeat.set(1, imageAspect / frameAspect);
+          texture.offset.set(0, (1 - texture.repeat.y) / 2);
+        }
         const previous = activePortraitTexture;
         activePortraitTexture = texture;
         portraitMaterial.map = texture;
