@@ -55066,9 +55066,18 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
       const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
       const paintFaces = () => {
         const s = settingsRef.current;
-        if (s.portraitImage && s.portraitImage !== appliedPortraitImage) {
-          appliedPortraitImage = s.portraitImage;
-          loadPortrait(s.portraitImage);
+        if ((s.portraitImage || "") !== appliedPortraitImage) {
+          appliedPortraitImage = s.portraitImage || "";
+          if (appliedPortraitImage) {
+            loadPortrait(appliedPortraitImage);
+          } else {
+            portraitRequest++;
+            const previous = activePortraitTexture;
+            activePortraitTexture = null;
+            portraitMaterial.map = null;
+            portraitMaterial.needsUpdate = true;
+            previous?.dispose();
+          }
         }
         const color = parseColor(s.cardColor, [1, 1, 1]);
         const width = FACE_WIDTH;
@@ -55163,7 +55172,7 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
             repaintStrap();
           });
         }
-        const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}`;
+        const faceKey = `${layoutKey}|${s.cardColor}|${s.imageFit}|${s.portraitImage || ""}`;
         if (faceKey !== applied.faceKey) paintFaces();
         if (s.strapColor !== applied.strapColor) repaintStrap();
         const finish2 = FINISHES[s.finish] || FINISHES.glossy;
