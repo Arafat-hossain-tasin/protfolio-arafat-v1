@@ -31738,7 +31738,7 @@ void main() {
   }
   var projectImage = (item) => {
     const url = item.image || item.url || "";
-    return /\.(jpg|jpeg|png|webp|avif|gif)(\?.*)?$/i.test(url) ? url : "/assets/project-cover.svg";
+    return item.image || /\.(jpg|jpeg|png|webp|avif|gif)(\?.*)?$/i.test(url) ? url : "/assets/project-cover.svg";
   };
   var palette = ["#c5a1ff", "#9b75e2", "#7f9cff", "#dda1ff", "#91d6c5"];
   function ProjectGrid({ projects }) {

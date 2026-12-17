@@ -32,7 +32,8 @@ router.get('/:id', (req,res,next) => {
   const state = getSiteState();
   const resource = (state.resources || []).find(item => item.id === upload.id && item.kind === 'file');
   const profileAsset = [state.profile?.imageUrl, state.profile?.cvUrl].some(url => url === `/api/uploads/${encodeURIComponent(upload.id)}`);
-  const isPublic = profileAsset || (resource?.published && resource.visibility === 'public');
+  const projectCover = (state.content || []).some(item => item.image === `/api/uploads/${encodeURIComponent(upload.id)}` && item.published);
+  const isPublic = profileAsset || projectCover || (resource?.published && resource.visibility === 'public');
   if (!isPublic) {
     const token = req.get('authorization')?.match(/^Bearer\s+(.+)$/i)?.[1];
     try { jwt.verify(token || '', process.env.JWT_SECRET || 'development-only-change-me'); }
