@@ -32,7 +32,7 @@ app.use('/api/site',siteRoutes);
 app.use('/api/contact',contactRoutes);
 app.use('/api/admin',adminRoutes);
 app.use('/api/admin/uploads',uploadRoutes);
-app.get('/api/uploads/:id',uploadRoutes);
+app.use('/api/uploads',uploadRoutes);
 
 const web = path.resolve(here,'..','public');
 app.use(express.static(web,{ maxAge: process.env.NODE_ENV === 'production' ? '1h' : 0, index:'index.html' }));
