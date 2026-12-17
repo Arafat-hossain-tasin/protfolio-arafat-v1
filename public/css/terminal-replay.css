@@ -10,3 +10,4 @@
 @media(max-width:680px){.chroma-grid-inner:has(> .chroma-card:only-child) .chroma-card{min-height:270px}}
 
 .swap-name{line-height:1.02!important;gap:.06em!important}.swap-word{line-height:1.02;transform-style:preserve-3d}.swap-letter{transition-duration:.5s;transition-delay:calc(var(--letter-index)*18ms)}.swap-name:hover .swap-letter,.swap-name:focus-visible .swap-letter{transform:rotateX(0deg) translateY(-.035em);color:#d9c4ff}.swap-face-back{display:none}.swap-name:hover .swap-face,.swap-name:focus-visible .swap-face{color:#d9c4ff!important}
+.swap-word:first-child{color:#f6f1fc}.swap-word:last-child{color:#c3a3ff}
