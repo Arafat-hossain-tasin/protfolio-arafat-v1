@@ -812,7 +812,7 @@ const Folder = ({
 
   const entries = useMemo(() => {
     const custom = Children.toArray(children).filter(isValidElement);
-    const source = custom.length ? custom : items?.length ? items : DEFAULT_ITEMS;
+    const source = custom.length ? custom : items ?? DEFAULT_ITEMS;
     return source.slice(0, MAX_ITEMS);
   }, [children, items]);
   const count = entries.length;
@@ -827,15 +827,14 @@ const Folder = ({
   useIsomorphicLayoutEffect(() => {
     const node = measureRef.current;
     if (!node) return undefined;
-    let active = true;
     const measure = () => {
-      if (active) setLabelWidth(node.offsetWidth);
+      if (node.offsetWidth) setLabelWidth(node.offsetWidth);
     };
     measure();
-    document.fonts?.ready.then(measure);
-    return () => {
-      active = false;
-    };
+    // Preloaded folders first acquire a measurable label when their page opens.
+    const observer = new ResizeObserver(measure);
+    observer.observe(node);
+    return () => observer.disconnect();
   }, [label, scale]);
 
   const setOpen = useCallback(

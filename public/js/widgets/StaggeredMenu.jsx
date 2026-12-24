@@ -4,10 +4,13 @@ import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { gsap } from 'gsap';
 import './StaggeredMenu.css';
 
+const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 export const StaggeredMenu = ({
   position = 'right',
   colors = ['#B497CF', '#5227FF'],
   items = [],
+  currentPath,
   socialItems = [],
   displaySocials = true,
   displayItemNumbering = true,
@@ -64,8 +67,8 @@ export const StaggeredMenu = ({
       if (preContainer) {
         gsap.set(preContainer, { xPercent: 0, opacity: 1 });
       }
-      gsap.set(plusH, { transformOrigin: '50% 50%', rotate: 0 });
-      gsap.set(plusV, { transformOrigin: '50% 50%', rotate: 90 });
+      gsap.set([plusH, plusV], { transformOrigin: '50% 50%', x: 0, y: 0, xPercent: -50, yPercent: -50 });
+      gsap.set(plusV, { rotate: 90 });
       gsap.set(icon, { rotate: 0, transformOrigin: '50% 50%' });
       gsap.set(textInner, { yPercent: 0 });
       if (toggleBtnRef.current) gsap.set(toggleBtnRef.current, { color: menuButtonColor });
@@ -193,13 +196,15 @@ export const StaggeredMenu = ({
       tl.eventCallback('onComplete', () => {
         busyRef.current = false;
       });
-      tl.play(0);
+      if (reducedMotion()) tl.progress(1);
+      else tl.play(0);
     } else {
       busyRef.current = false;
     }
   }, [buildOpenTimeline]);
 
   const playClose = useCallback(() => {
+    busyRef.current = false;
     openTlRef.current?.kill();
     openTlRef.current = null;
     itemEntranceTweenRef.current?.kill();
@@ -213,7 +218,7 @@ export const StaggeredMenu = ({
     const offscreen = position === 'left' ? -100 : 100;
     closeTweenRef.current = gsap.to(all, {
       xPercent: offscreen,
-      duration: 0.32,
+      duration: reducedMotion() ? 0 : 0.32,
       ease: 'power3.in',
       overwrite: 'auto',
       onComplete: () => {
@@ -238,6 +243,10 @@ export const StaggeredMenu = ({
     const icon = iconRef.current;
     if (!icon) return;
     spinTweenRef.current?.kill();
+    if (reducedMotion()) {
+      gsap.set(icon, { rotate: opening ? 225 : 0 });
+      return;
+    }
     if (opening) {
       spinTweenRef.current = gsap.to(icon, { rotate: 225, duration: 0.8, ease: 'power4.out', overwrite: 'auto' });
     } else {
@@ -250,7 +259,7 @@ export const StaggeredMenu = ({
       const btn = toggleBtnRef.current;
       if (!btn) return;
       colorTweenRef.current?.kill();
-      if (changeMenuColorOnOpen) {
+      if (changeMenuColorOnOpen && !reducedMotion()) {
         const targetColor = opening ? openMenuButtonColor : menuButtonColor;
         colorTweenRef.current = gsap.to(btn, {
           color: targetColor,
@@ -280,6 +289,11 @@ export const StaggeredMenu = ({
     const inner = textInnerRef.current;
     if (!inner) return;
     textCycleAnimRef.current?.kill();
+    if (reducedMotion()) {
+      setTextLines([opening ? 'Close' : 'Menu']);
+      gsap.set(inner, { yPercent: 0 });
+      return;
+    }
 
     const currentLabel = opening ? 'Menu' : 'Close';
     const targetLabel = opening ? 'Close' : 'Menu';
@@ -347,8 +361,10 @@ export const StaggeredMenu = ({
     };
 
     document.addEventListener('mousedown', handleClickOutside);
+    window.addEventListener('popstate', closeMenu);
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
+      window.removeEventListener('popstate', closeMenu);
     };
   }, [closeOnClickAway, open, closeMenu]);
 
@@ -406,13 +422,14 @@ export const StaggeredMenu = ({
         </button>
       </header>
 
-      <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" aria-hidden={!open}>
+      <aside id="staggered-menu-panel" ref={panelRef} className="staggered-menu-panel" aria-hidden={!open} inert={!open}>
         <div className="sm-panel-inner">
           <ul className="sm-panel-list" role="list" data-numbering={displayItemNumbering || undefined}>
             {items && items.length ? (
               items.map((it, idx) => (
                 <li className="sm-panel-itemWrap" key={it.label + idx}>
-                  <a className="sm-panel-item" href={it.link} aria-label={it.ariaLabel} data-index={idx + 1}>
+                  <a className="sm-panel-item" href={it.link} aria-label={it.ariaLabel} data-index={idx + 1}
+                    aria-current={it.link === currentPath ? 'page' : undefined} onClick={closeMenu}>
                     <span className="sm-panel-itemLabel">{it.label}</span>
                   </a>
                 </li>
@@ -431,7 +448,8 @@ export const StaggeredMenu = ({
               <ul className="sm-socials-list" role="list">
                 {socialItems.map((s, i) => (
                   <li key={s.label + i} className="sm-socials-item">
-                    <a href={s.link} target="_blank" rel="noopener noreferrer" className="sm-socials-link">
+                    <a href={s.link} target={s.link.startsWith('/') ? '_self' : '_blank'} onClick={closeMenu}
+                      rel="noopener noreferrer" className="sm-socials-link">
                       {s.label}
                     </a>
                   </li>

@@ -253,8 +253,8 @@
             return escaperLookup[match];
           });
         }
-        function getElementKey(element, index) {
-          return "object" === typeof element && null !== element && null != element.key ? (checkKeyStringCoercion(element.key), escape("" + element.key)) : index.toString(36);
+        function getElementKey(element2, index) {
+          return "object" === typeof element2 && null !== element2 && null != element2.key ? (checkKeyStringCoercion(element2.key), escape("" + element2.key)) : index.toString(36);
         }
         function resolveThenable(thenable) {
           switch (thenable.status) {
@@ -761,12 +761,12 @@
           var getCurrentStack = ReactSharedInternals.getCurrentStack;
           return null === getCurrentStack ? null : getCurrentStack();
         };
-        exports.cloneElement = function(element, config3, children) {
-          if (null === element || void 0 === element)
+        exports.cloneElement = function(element2, config3, children) {
+          if (null === element2 || void 0 === element2)
             throw Error(
-              "The argument must be a React element, but you passed " + element + "."
+              "The argument must be a React element, but you passed " + element2 + "."
             );
-          var props = assign({}, element.props), key = element.key, owner = element._owner;
+          var props = assign({}, element2.props), key = element2.key, owner = element2._owner;
           if (null != config3) {
             var JSCompiler_inline_result;
             a: {
@@ -793,12 +793,12 @@
             props.children = JSCompiler_inline_result;
           }
           props = ReactElement(
-            element.type,
+            element2.type,
             key,
             props,
             owner,
-            element._debugStack,
-            element._debugTask
+            element2._debugStack,
+            element2._debugTask
           );
           for (key = 2; key < arguments.length; key++)
             validateChildKeys(arguments[key]);
@@ -1650,8 +1650,8 @@
         function createFiber(tag, pendingProps, key, mode) {
           return new FiberNode(tag, pendingProps, key, mode);
         }
-        function scheduleRoot(root2, element) {
-          root2.context === emptyContextObject && (updateContainerImpl(root2.current, 2, element, root2, null, null), flushSyncWork$1());
+        function scheduleRoot(root2, element2) {
+          root2.context === emptyContextObject && (updateContainerImpl(root2.current, 2, element2, root2, null, null), flushSyncWork$1());
         }
         function scheduleRefresh(root2, update) {
           if (null !== resolveFamily) {
@@ -3012,7 +3012,7 @@
             }
           );
         }
-        function validateInputProps(element, props) {
+        function validateInputProps(element2, props) {
           void 0 === props.checked || void 0 === props.defaultChecked || didWarnCheckedDefaultChecked || (console.error(
             "%s contains an input of type %s with both checked and defaultChecked props. Input elements must be either controlled or uncontrolled (specify either the checked prop, or the defaultChecked prop, but not both). Decide between using a controlled or uncontrolled input element and remove one of these props. More info: https://react.dev/link/controlled-components",
             getCurrentFiberOwnerNameInDevOrNull() || "A component",
@@ -3024,45 +3024,45 @@
             props.type
           ), didWarnValueDefaultValue$1 = true);
         }
-        function updateInput(element, value, defaultValue, lastDefaultValue, checked, defaultChecked, type, name) {
-          element.name = "";
-          null != type && "function" !== typeof type && "symbol" !== typeof type && "boolean" !== typeof type ? (checkAttributeStringCoercion(type, "type"), element.type = type) : element.removeAttribute("type");
+        function updateInput(element2, value, defaultValue, lastDefaultValue, checked, defaultChecked, type, name) {
+          element2.name = "";
+          null != type && "function" !== typeof type && "symbol" !== typeof type && "boolean" !== typeof type ? (checkAttributeStringCoercion(type, "type"), element2.type = type) : element2.removeAttribute("type");
           if (null != value)
             if ("number" === type) {
-              if (0 === value && "" === element.value || element.value != value)
-                element.value = "" + getToStringValue(value);
+              if (0 === value && "" === element2.value || element2.value != value)
+                element2.value = "" + getToStringValue(value);
             } else
-              element.value !== "" + getToStringValue(value) && (element.value = "" + getToStringValue(value));
+              element2.value !== "" + getToStringValue(value) && (element2.value = "" + getToStringValue(value));
           else
-            "submit" !== type && "reset" !== type || element.removeAttribute("value");
-          null != value ? "number" === type && element.value == value ? setDefaultValue(element, getToStringValue(element.value)) : setDefaultValue(element, getToStringValue(value)) : null != defaultValue ? setDefaultValue(element, getToStringValue(defaultValue)) : null != lastDefaultValue && element.removeAttribute("value");
-          null == checked && null != defaultChecked && (element.defaultChecked = !!defaultChecked);
-          null != checked && (element.checked = checked && "function" !== typeof checked && "symbol" !== typeof checked);
-          null != name && "function" !== typeof name && "symbol" !== typeof name && "boolean" !== typeof name ? (checkAttributeStringCoercion(name, "name"), element.name = "" + getToStringValue(name)) : element.removeAttribute("name");
+            "submit" !== type && "reset" !== type || element2.removeAttribute("value");
+          null != value ? "number" === type && element2.value == value ? setDefaultValue(element2, getToStringValue(element2.value)) : setDefaultValue(element2, getToStringValue(value)) : null != defaultValue ? setDefaultValue(element2, getToStringValue(defaultValue)) : null != lastDefaultValue && element2.removeAttribute("value");
+          null == checked && null != defaultChecked && (element2.defaultChecked = !!defaultChecked);
+          null != checked && (element2.checked = checked && "function" !== typeof checked && "symbol" !== typeof checked);
+          null != name && "function" !== typeof name && "symbol" !== typeof name && "boolean" !== typeof name ? (checkAttributeStringCoercion(name, "name"), element2.name = "" + getToStringValue(name)) : element2.removeAttribute("name");
         }
-        function initInput(element, value, defaultValue, checked, defaultChecked, type, name, isHydrating2) {
-          null != type && "function" !== typeof type && "symbol" !== typeof type && "boolean" !== typeof type && (checkAttributeStringCoercion(type, "type"), element.type = type);
+        function initInput(element2, value, defaultValue, checked, defaultChecked, type, name, isHydrating2) {
+          null != type && "function" !== typeof type && "symbol" !== typeof type && "boolean" !== typeof type && (checkAttributeStringCoercion(type, "type"), element2.type = type);
           if (null != value || null != defaultValue) {
             if (!("submit" !== type && "reset" !== type || void 0 !== value && null !== value)) {
-              track(element);
+              track(element2);
               return;
             }
             defaultValue = null != defaultValue ? "" + getToStringValue(defaultValue) : "";
             value = null != value ? "" + getToStringValue(value) : defaultValue;
-            isHydrating2 || value === element.value || (element.value = value);
-            element.defaultValue = value;
+            isHydrating2 || value === element2.value || (element2.value = value);
+            element2.defaultValue = value;
           }
           checked = null != checked ? checked : defaultChecked;
           checked = "function" !== typeof checked && "symbol" !== typeof checked && !!checked;
-          element.checked = isHydrating2 ? element.checked : !!checked;
-          element.defaultChecked = !!checked;
-          null != name && "function" !== typeof name && "symbol" !== typeof name && "boolean" !== typeof name && (checkAttributeStringCoercion(name, "name"), element.name = name);
-          track(element);
+          element2.checked = isHydrating2 ? element2.checked : !!checked;
+          element2.defaultChecked = !!checked;
+          null != name && "function" !== typeof name && "symbol" !== typeof name && "boolean" !== typeof name && (checkAttributeStringCoercion(name, "name"), element2.name = name);
+          track(element2);
         }
         function setDefaultValue(node, value) {
           node.defaultValue !== "" + value && (node.defaultValue = "" + value);
         }
-        function validateOptionProps(element, props) {
+        function validateOptionProps(element2, props) {
           null == props.value && ("object" === typeof props.children && null !== props.children ? React3.Children.forEach(props.children, function(child) {
             null == child || "string" === typeof child || "number" === typeof child || "bigint" === typeof child || didWarnInvalidChild || (didWarnInvalidChild = true, console.error(
               "Cannot infer the option value of complex children. Pass a `value` prop or use a plain string as children to <option>."
@@ -3100,9 +3100,9 @@
             null !== multiple && (multiple.selected = true);
           }
         }
-        function validateSelectProps(element, props) {
-          for (element = 0; element < valuePropNames.length; element++) {
-            var propName = valuePropNames[element];
+        function validateSelectProps(element2, props) {
+          for (element2 = 0; element2 < valuePropNames.length; element2++) {
+            var propName = valuePropNames[element2];
             if (null != props[propName]) {
               var propNameIsArray = isArrayImpl(props[propName]);
               props.multiple && !propNameIsArray ? console.error(
@@ -3120,7 +3120,7 @@
             "Select elements must be either controlled or uncontrolled (specify either the value prop, or the defaultValue prop, but not both). Decide between using a controlled or uncontrolled select element and remove one of these props. More info: https://react.dev/link/controlled-components"
           ), didWarnValueDefaultValue = true);
         }
-        function validateTextareaProps(element, props) {
+        function validateTextareaProps(element2, props) {
           void 0 === props.value || void 0 === props.defaultValue || didWarnValDefaultVal || (console.error(
             "%s contains a textarea with both value and defaultValue props. Textarea elements must be either controlled or uncontrolled (specify either the value prop, or the defaultValue prop, but not both). Decide between using a controlled or uncontrolled textarea and remove one of these props. More info: https://react.dev/link/controlled-components",
             getCurrentFiberOwnerNameInDevOrNull() || "A component"
@@ -3129,14 +3129,14 @@
             "Use the `defaultValue` or `value` props instead of setting children on <textarea>."
           );
         }
-        function updateTextarea(element, value, defaultValue) {
-          if (null != value && (value = "" + getToStringValue(value), value !== element.value && (element.value = value), null == defaultValue)) {
-            element.defaultValue !== value && (element.defaultValue = value);
+        function updateTextarea(element2, value, defaultValue) {
+          if (null != value && (value = "" + getToStringValue(value), value !== element2.value && (element2.value = value), null == defaultValue)) {
+            element2.defaultValue !== value && (element2.defaultValue = value);
             return;
           }
-          element.defaultValue = null != defaultValue ? "" + getToStringValue(defaultValue) : "";
+          element2.defaultValue = null != defaultValue ? "" + getToStringValue(defaultValue) : "";
         }
-        function initTextarea(element, value, defaultValue, children) {
+        function initTextarea(element2, value, defaultValue, children) {
           if (null == value) {
             if (null != children) {
               if (null != defaultValue)
@@ -3154,10 +3154,10 @@
             value = defaultValue;
           }
           defaultValue = getToStringValue(value);
-          element.defaultValue = defaultValue;
-          children = element.textContent;
-          children === defaultValue && "" !== children && null !== children && (element.value = children);
-          track(element);
+          element2.defaultValue = defaultValue;
+          children = element2.textContent;
+          children === defaultValue && "" !== children && null !== children && (element2.value = children);
+          track(element2);
         }
         function findNotableNode(node, indent) {
           return void 0 === node.serverProps && 0 === node.serverTail.length && 1 === node.children.length && 3 < node.distanceFromLeaf && node.distanceFromLeaf > 15 - indent ? findNotableNode(node.children[0], indent) : node;
@@ -4327,17 +4327,17 @@
         }
         function getActiveElementDeep(containerInfo) {
           containerInfo = null != containerInfo && null != containerInfo.ownerDocument && null != containerInfo.ownerDocument.defaultView ? containerInfo.ownerDocument.defaultView : window;
-          for (var element = getActiveElement(containerInfo.document); element instanceof containerInfo.HTMLIFrameElement; ) {
+          for (var element2 = getActiveElement(containerInfo.document); element2 instanceof containerInfo.HTMLIFrameElement; ) {
             try {
-              var JSCompiler_inline_result = "string" === typeof element.contentWindow.location.href;
+              var JSCompiler_inline_result = "string" === typeof element2.contentWindow.location.href;
             } catch (err) {
               JSCompiler_inline_result = false;
             }
-            if (JSCompiler_inline_result) containerInfo = element.contentWindow;
+            if (JSCompiler_inline_result) containerInfo = element2.contentWindow;
             else break;
-            element = getActiveElement(containerInfo.document);
+            element2 = getActiveElement(containerInfo.document);
           }
-          return element;
+          return element2;
         }
         function hasSelectionCapabilities(elem) {
           var nodeName = elem && elem.nodeName && elem.nodeName.toLowerCase();
@@ -5048,17 +5048,17 @@
           var family = resolveFamily(type);
           return void 0 === family ? type : family.current;
         }
-        function isCompatibleFamilyForHotReloading(fiber, element) {
+        function isCompatibleFamilyForHotReloading(fiber, element2) {
           if (null === resolveFamily) return false;
           var resolve = resolveFamily, prevType = fiber.elementType;
-          element = element.type;
-          var needsCompareFamilies = false, $$typeofNextType = "object" === typeof element && null !== element ? element.$$typeof : null;
+          element2 = element2.type;
+          var needsCompareFamilies = false, $$typeofNextType = "object" === typeof element2 && null !== element2 ? element2.$$typeof : null;
           switch (fiber.tag) {
             case 1:
-              "function" === typeof element && (needsCompareFamilies = true);
+              "function" === typeof element2 && (needsCompareFamilies = true);
               break;
             case 0:
-              "function" === typeof element ? needsCompareFamilies = true : $$typeofNextType === REACT_LAZY_TYPE && (needsCompareFamilies = true);
+              "function" === typeof element2 ? needsCompareFamilies = true : $$typeofNextType === REACT_LAZY_TYPE && (needsCompareFamilies = true);
               break;
             case 11:
               $$typeofNextType === REACT_FORWARD_REF_TYPE ? needsCompareFamilies = true : $$typeofNextType === REACT_LAZY_TYPE && (needsCompareFamilies = true);
@@ -5070,7 +5070,7 @@
             default:
               return false;
           }
-          return needsCompareFamilies && (fiber = resolve(prevType), void 0 !== fiber && fiber === resolve(element)) ? true : false;
+          return needsCompareFamilies && (fiber = resolve(prevType), void 0 !== fiber && fiber === resolve(element2)) ? true : false;
         }
         function markFailedErrorBoundaryForHotReloading(fiber) {
           null !== resolveFamily && "function" === typeof WeakSet && (null === failedBoundaries && (failedBoundaries = /* @__PURE__ */ new WeakSet()), failedBoundaries.add(fiber));
@@ -5265,18 +5265,18 @@
           key._debugOwner = owner;
           return key;
         }
-        function createFiberFromElement(element, mode, lanes) {
+        function createFiberFromElement(element2, mode, lanes) {
           mode = createFiberFromTypeAndProps(
-            element.type,
-            element.key,
-            element.props,
-            element._owner,
+            element2.type,
+            element2.key,
+            element2.props,
+            element2._owner,
             mode,
             lanes
           );
-          mode._debugOwner = element._owner;
-          mode._debugStack = element._debugStack;
-          mode._debugTask = element._debugTask;
+          mode._debugOwner = element2._owner;
+          mode._debugStack = element2._debugStack;
+          mode._debugTask = element2._debugTask;
           return mode;
         }
         function createFiberFromFragment(elements, mode, lanes, key) {
@@ -6108,11 +6108,11 @@
           }
           return null;
         }
-        function validateFragmentProps(element, fiber, returnFiber) {
-          for (var keys = Object.keys(element.props), i = 0; i < keys.length; i++) {
+        function validateFragmentProps(element2, fiber, returnFiber) {
+          for (var keys = Object.keys(element2.props), i = 0; i < keys.length; i++) {
             var key = keys[i];
             if ("children" !== key && "key" !== key && "ref" !== key) {
-              null === fiber && (fiber = createFiberFromElement(element, returnFiber.mode, 0), fiber._debugInfo = currentDebugInfo, fiber.return = returnFiber);
+              null === fiber && (fiber = createFiberFromElement(element2, returnFiber.mode, 0), fiber._debugInfo = currentDebugInfo, fiber.return = returnFiber);
               runWithFiberInDEV(
                 fiber,
                 function(erroredKey) {
@@ -6133,9 +6133,9 @@
           null === thenableState$1 && (thenableState$1 = createThenableState());
           return trackUsedThenable(thenableState$1, thenable, index, null);
         }
-        function coerceRef(workInProgress2, element) {
-          element = element.props.ref;
-          workInProgress2.ref = void 0 !== element ? element : null;
+        function coerceRef(workInProgress2, element2) {
+          element2 = element2.props.ref;
+          workInProgress2.ref = void 0 !== element2 ? element2 : null;
         }
         function throwOnInvalidObjectTypeImpl(returnFiber, newChild) {
           if (newChild.$$typeof === REACT_LEGACY_ELEMENT_TYPE)
@@ -6243,20 +6243,20 @@
             current2._debugInfo = currentDebugInfo;
             return current2;
           }
-          function updateElement(returnFiber, current2, element, lanes) {
-            var elementType = element.type;
+          function updateElement(returnFiber, current2, element2, lanes) {
+            var elementType = element2.type;
             if (elementType === REACT_FRAGMENT_TYPE)
               return current2 = updateFragment(
                 returnFiber,
                 current2,
-                element.props.children,
+                element2.props.children,
                 lanes,
-                element.key
-              ), coerceRef(current2, element), validateFragmentProps(element, current2, returnFiber), current2;
-            if (null !== current2 && (current2.elementType === elementType || isCompatibleFamilyForHotReloading(current2, element) || "object" === typeof elementType && null !== elementType && elementType.$$typeof === REACT_LAZY_TYPE && resolveLazy(elementType) === current2.type))
-              return current2 = useFiber(current2, element.props), coerceRef(current2, element), current2.return = returnFiber, current2._debugOwner = element._owner, current2._debugInfo = currentDebugInfo, current2;
-            current2 = createFiberFromElement(element, returnFiber.mode, lanes);
-            coerceRef(current2, element);
+                element2.key
+              ), coerceRef(current2, element2), validateFragmentProps(element2, current2, returnFiber), current2;
+            if (null !== current2 && (current2.elementType === elementType || isCompatibleFamilyForHotReloading(current2, element2) || "object" === typeof elementType && null !== elementType && elementType.$$typeof === REACT_LAZY_TYPE && resolveLazy(elementType) === current2.type))
+              return current2 = useFiber(current2, element2.props), coerceRef(current2, element2), current2.return = returnFiber, current2._debugOwner = element2._owner, current2._debugInfo = currentDebugInfo, current2;
+            current2 = createFiberFromElement(element2, returnFiber.mode, lanes);
+            coerceRef(current2, element2);
             current2.return = returnFiber;
             current2._debugInfo = currentDebugInfo;
             return current2;
@@ -18514,13 +18514,13 @@
           instance.viewTransitionClass = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : ("" + viewTransitionName).trim();
           "inline-block" === instance.display && (null == props ? instance.display = instance.margin = "" : (viewTransitionName = props.display, instance.display = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : viewTransitionName, viewTransitionName = props.margin, null != viewTransitionName ? instance.margin = viewTransitionName : (viewTransitionName = props.hasOwnProperty("marginTop") ? props.marginTop : props["margin-top"], instance.marginTop = null == viewTransitionName || "boolean" === typeof viewTransitionName ? "" : viewTransitionName, props = props.hasOwnProperty("marginBottom") ? props.marginBottom : props["margin-bottom"], instance.marginBottom = null == props || "boolean" === typeof props ? "" : props)));
         }
-        function createMeasurement(rect, computedStyle, element) {
-          element = element.ownerDocument.defaultView;
+        function createMeasurement(rect, computedStyle, element2) {
+          element2 = element2.ownerDocument.defaultView;
           return {
             rect,
             abs: "absolute" === computedStyle.position || "fixed" === computedStyle.position,
             clip: "none" !== computedStyle.clipPath || "visible" !== computedStyle.overflow || "none" !== computedStyle.filter || "none" !== computedStyle.mask || "none" !== computedStyle.mask || "0px" !== computedStyle.borderRadius,
-            view: 0 <= rect.bottom && 0 <= rect.right && rect.top <= element.innerHeight && rect.left <= element.innerWidth
+            view: 0 <= rect.bottom && 0 <= rect.right && rect.top <= element2.innerHeight && rect.left <= element2.innerWidth
           };
         }
         function measureInstance(instance) {
@@ -19655,10 +19655,10 @@
           parentComponent = emptyContextObject;
           return parentComponent;
         }
-        function updateContainerImpl(rootFiber, lane, element, container, parentComponent, callback) {
+        function updateContainerImpl(rootFiber, lane, element2, container, parentComponent, callback) {
           if (injectedHook && "function" === typeof injectedHook.onScheduleFiberRoot)
             try {
-              injectedHook.onScheduleFiberRoot(rendererID, container, element);
+              injectedHook.onScheduleFiberRoot(rendererID, container, element2);
             } catch (err) {
               hasLoggedError || (hasLoggedError = true, console.error(
                 "React instrumentation encountered an error: %o",
@@ -19672,14 +19672,14 @@
             getComponentNameFromFiber(current) || "Unknown"
           ));
           container = createUpdate(lane);
-          container.payload = { element };
+          container.payload = { element: element2 };
           callback = void 0 === callback ? null : callback;
           null !== callback && ("function" !== typeof callback && console.error(
             "Expected the last optional `callback` argument to be a function. Instead received: %s.",
             callback
           ), container.callback = callback);
-          element = enqueueUpdate(rootFiber, container, lane);
-          null !== element && (startUpdateTimerByLane(lane, "root.render()", null), scheduleUpdateOnFiber(element, rootFiber, lane), entangleTransitions(element, rootFiber, lane));
+          element2 = enqueueUpdate(rootFiber, container, lane);
+          null !== element2 && (startUpdateTimerByLane(lane, "root.render()", null), scheduleUpdateOnFiber(element2, rootFiber, lane), entangleTransitions(element2, rootFiber, lane));
         }
         function markRetryLaneImpl(fiber, retryLane) {
           fiber = fiber.memoizedState;
@@ -24039,7 +24039,7 @@ void main() {
     style
   }) => {
     const [innerIndex, setInnerIndex] = (0, import_react.useState)(initialActiveIndex);
-    const current = Math.min(Math.max(0, activeIndex ?? innerIndex), Math.max(0, items.length - 1));
+    const current = activeIndex === -1 ? -1 : Math.min(Math.max(0, activeIndex ?? innerIndex), Math.max(0, items.length - 1));
     const stageRef = (0, import_react.useRef)(null);
     const canvasRef = (0, import_react.useRef)(null);
     const listRef = (0, import_react.useRef)(null);
@@ -24078,11 +24078,12 @@ void main() {
       const overlay = overlayRef.current;
       const fallback = fallbackRef.current;
       if (!stage || !canvas || !list || !overlay || !fallback) return;
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
       const gl = canvas.getContext("webgl2", { alpha: true, premultipliedAlpha: true, antialias: false });
       const pipeline = gl ? build(gl) : null;
       fallback.style.display = pipeline ? "none" : "block";
       canvas.style.display = pipeline ? "block" : "none";
+      stage.classList.toggle("gooey-nav__stage--fallback", !pipeline);
       const view = { width: 0, height: 0 };
       let rects = [];
       let target = -1;
@@ -24241,6 +24242,20 @@ void main() {
         }
       };
       const render3 = () => {
+        overlay.style.visibility = "visible";
+        if (!pipeline || !gl) {
+          const box = shape(target, 1);
+          if (box) {
+            fallback.style.transform = `translate(${box.x}px, ${box.y}px)`;
+            fallback.style.width = `${box.w}px`;
+            fallback.style.height = `${box.h}px`;
+            const right = view.width - box.x - box.w;
+            const bottom = view.height - box.y - box.h;
+            overlay.style.clipPath = `inset(${box.y}px ${right}px ${bottom}px ${box.x}px round 999px)`;
+          }
+          overlay.style.opacity = fallback.style.opacity = box ? "1" : "0";
+          return;
+        }
         const s = settingsRef.current;
         const height = rects[target]?.h ?? rects[0]?.h ?? 36;
         const smooth = height * (0.18 + 0.5 * clamp01(s.gooeyness));
@@ -24271,17 +24286,6 @@ void main() {
           overlay.style.clipPath = `path('${pillPath(box.cx - box.hw, box.cy - box.hh, box.hw * 2, box.hh * 2)}')`;
         } else {
           overlay.style.clipPath = `path('${trace(boxes, blobs, smooth) || "M0,0Z"}')`;
-        }
-        overlay.style.visibility = "visible";
-        if (!pipeline || !gl) {
-          const box = shape(target, 1);
-          if (box) {
-            fallback.style.transform = `translate(${box.x.toFixed(2)}px, ${box.y.toFixed(2)}px)`;
-            fallback.style.width = `${box.w}px`;
-            fallback.style.height = `${box.h}px`;
-          }
-          fallback.style.opacity = box ? "1" : "0";
-          return;
         }
         let slot = 0;
         for (const box of boxes) {
@@ -24376,7 +24380,7 @@ void main() {
             if (drop.absorbed >= 1) drops.splice(i, 1);
           }
         }
-        const zeta = reduced ? 1 : 1 - 0.72 * clamp01(s.wobble);
+        const zeta = reduced.matches ? 1 : 1 - 0.72 * clamp01(s.wobble);
         const omega = 26;
         const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
         const h = dt / steps;
@@ -24430,7 +24434,7 @@ void main() {
       };
       const go = (index, animate) => {
         if (index === target) return;
-        if (!rects[index] || !animate || reduced || target < 0) {
+        if (!rects[index] || !animate || reduced.matches || target < 0 || !pipeline) {
           settle(index);
           return;
         }
@@ -24545,7 +24549,7 @@ void main() {
       "nav",
       {
         className: `gooey-nav ${SIZES[size] ?? SIZES.md}${frame ? " gooey-nav--framed" : ""} ${className}`.trim(),
-        style: { ...THEMES[palette2], "--gn-pill": pillColor, "--gn-active-ink": textColor, ...style },
+        style: { ...THEMES[palette2], "--gn-pill": pillColor, "--gn-active-ink": textColor, "--gn-time": `${animationTime}ms`, ...style },
         children: [
           frame && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "gooey-nav__rim" }),
           /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { ref: stageRef, className: "gooey-nav__stage", children: [
@@ -25266,7 +25270,7 @@ void main() {
                 "data-chroma-area": "",
                 style: cardStyle,
                 href: item.url,
-                target: "_blank",
+                target: item.target ?? "_blank",
                 rel: "noopener noreferrer",
                 children: body
               },
@@ -25781,10 +25785,10 @@ void main() {
     ctx.arcTo(x, y, x + width, y, r);
     ctx.closePath();
   };
-  var offsetWithin = (element, root) => {
+  var offsetWithin = (element2, root) => {
     let x = 0;
     let y = 0;
-    let node = element;
+    let node = element2;
     while (node && node !== root) {
       x += node.offsetLeft;
       y += node.offsetTop;
@@ -25793,8 +25797,8 @@ void main() {
     return node === root ? [x, y] : null;
   };
   var isClear = (color) => !color || color === "transparent" || /rgba?\([^)]*[,/]\s*0\s*\)$/.test(color);
-  var drawText = (ctx, element, x, y, width, style) => {
-    const text = Array.from(element.childNodes).filter((node) => node.nodeType === 3).map((node) => node.textContent).join("").trim();
+  var drawText = (ctx, element2, x, y, width, style) => {
+    const text = Array.from(element2.childNodes).filter((node) => node.nodeType === 3).map((node) => node.textContent).join("").trim();
     if (!text) return;
     const size = parseFloat(style.fontSize) || 12;
     const lineHeight = parseFloat(style.lineHeight) || size * 1.2;
@@ -25838,13 +25842,13 @@ void main() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return { canvas, pending };
     ctx.scale(dpr, dpr);
-    const paint = (element, x, y) => {
-      const style = getComputedStyle(element);
+    const paint = (element2, x, y) => {
+      const style = getComputedStyle(element2);
       if (style.display === "none" || style.visibility === "hidden") return;
-      const w = element.offsetWidth;
-      const h = element.offsetHeight;
+      const w = element2.offsetWidth;
+      const h = element2.offsetHeight;
       const radius = parseFloat(style.borderTopLeftRadius) || 0;
-      const opacity = element !== node && Number.isFinite(parseFloat(style.opacity)) ? parseFloat(style.opacity) : 1;
+      const opacity = element2 !== node && Number.isFinite(parseFloat(style.opacity)) ? parseFloat(style.opacity) : 1;
       ctx.save();
       ctx.globalAlpha *= opacity;
       if (!isClear(style.backgroundColor)) {
@@ -25856,17 +25860,17 @@ void main() {
         roundedRect(ctx, x, y, w, h, radius);
         ctx.clip();
       }
-      if (element instanceof HTMLImageElement) {
-        if (!element.complete || !element.naturalWidth) pending.push(element);
+      if (element2 instanceof HTMLImageElement) {
+        if (!element2.complete || !element2.naturalWidth) pending.push(element2);
         else if (!skipImages) {
-          const ratio = Math.max(w / element.naturalWidth, h / element.naturalHeight);
+          const ratio = Math.max(w / element2.naturalWidth, h / element2.naturalHeight);
           const sw = w / ratio;
           const sh = h / ratio;
-          ctx.drawImage(element, (element.naturalWidth - sw) / 2, (element.naturalHeight - sh) / 2, sw, sh, x, y, w, h);
+          ctx.drawImage(element2, (element2.naturalWidth - sw) / 2, (element2.naturalHeight - sh) / 2, sw, sh, x, y, w, h);
         }
       } else {
-        drawText(ctx, element, x, y, w, style);
-        Array.from(element.children).forEach((child) => {
+        drawText(ctx, element2, x, y, w, style);
+        Array.from(element2.children).forEach((child) => {
           const at = offsetWithin(child, node);
           if (at) paint(child, at[0], at[1]);
         });
@@ -26033,7 +26037,7 @@ void main() {
     const glass = variant === "glass";
     const entries = (0, import_react4.useMemo)(() => {
       const custom = import_react4.Children.toArray(children).filter(import_react4.isValidElement);
-      const source = custom.length ? custom : items?.length ? items : DEFAULT_ITEMS3;
+      const source = custom.length ? custom : items ?? DEFAULT_ITEMS3;
       return source.slice(0, MAX_ITEMS);
     }, [children, items]);
     const count = entries.length;
@@ -26044,15 +26048,13 @@ void main() {
     useIsomorphicLayoutEffect2(() => {
       const node = measureRef.current;
       if (!node) return void 0;
-      let active = true;
       const measure = () => {
-        if (active) setLabelWidth(node.offsetWidth);
+        if (node.offsetWidth) setLabelWidth(node.offsetWidth);
       };
       measure();
-      document.fonts?.ready.then(measure);
-      return () => {
-        active = false;
-      };
+      const observer = new ResizeObserver(measure);
+      observer.observe(node);
+      return () => observer.disconnect();
     }, [label, scale]);
     const setOpen = (0, import_react4.useCallback)(
       (next) => {
@@ -30368,8 +30370,8 @@ void main() {
     return cs[property] || cs.getPropertyValue(property.replace(_capsExp, "-$1").toLowerCase()) || cs.getPropertyValue(property) || !skipPrefixFallback && _getComputedProperty2(target, _checkPropPrefix(property) || property, 1) || "";
   };
   var _prefixes = "O,Moz,ms,Ms,Webkit".split(",");
-  var _checkPropPrefix = function _checkPropPrefix2(property, element, preferPrefix) {
-    var e = element || _tempDiv, s = e.style, i = 5;
+  var _checkPropPrefix = function _checkPropPrefix2(property, element2, preferPrefix) {
+    var e = element2 || _tempDiv, s = e.style, i = 5;
     if (property in s && !preferPrefix) {
       return property;
     }
@@ -31332,10 +31334,12 @@ void main() {
 
   // public/js/widgets/StaggeredMenu.jsx
   var import_jsx_runtime5 = __toESM(require_jsx_runtime(), 1);
+  var reducedMotion = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var StaggeredMenu = ({
     position = "right",
     colors = ["#B497CF", "#5227FF"],
     items = [],
+    currentPath,
     socialItems = [],
     displaySocials = true,
     displayItemNumbering = true,
@@ -31388,8 +31392,8 @@ void main() {
         if (preContainer) {
           gsapWithCSS.set(preContainer, { xPercent: 0, opacity: 1 });
         }
-        gsapWithCSS.set(plusH, { transformOrigin: "50% 50%", rotate: 0 });
-        gsapWithCSS.set(plusV, { transformOrigin: "50% 50%", rotate: 90 });
+        gsapWithCSS.set([plusH, plusV], { transformOrigin: "50% 50%", x: 0, y: 0, xPercent: -50, yPercent: -50 });
+        gsapWithCSS.set(plusV, { rotate: 90 });
         gsapWithCSS.set(icon, { rotate: 0, transformOrigin: "50% 50%" });
         gsapWithCSS.set(textInner, { yPercent: 0 });
         if (toggleBtnRef.current) gsapWithCSS.set(toggleBtnRef.current, { color: menuButtonColor });
@@ -31506,12 +31510,14 @@ void main() {
         tl.eventCallback("onComplete", () => {
           busyRef.current = false;
         });
-        tl.play(0);
+        if (reducedMotion()) tl.progress(1);
+        else tl.play(0);
       } else {
         busyRef.current = false;
       }
     }, [buildOpenTimeline]);
     const playClose = (0, import_react5.useCallback)(() => {
+      busyRef.current = false;
       openTlRef.current?.kill();
       openTlRef.current = null;
       itemEntranceTweenRef.current?.kill();
@@ -31523,7 +31529,7 @@ void main() {
       const offscreen = position === "left" ? -100 : 100;
       closeTweenRef.current = gsapWithCSS.to(all, {
         xPercent: offscreen,
-        duration: 0.32,
+        duration: reducedMotion() ? 0 : 0.32,
         ease: "power3.in",
         overwrite: "auto",
         onComplete: () => {
@@ -31547,6 +31553,10 @@ void main() {
       const icon = iconRef.current;
       if (!icon) return;
       spinTweenRef.current?.kill();
+      if (reducedMotion()) {
+        gsapWithCSS.set(icon, { rotate: opening ? 225 : 0 });
+        return;
+      }
       if (opening) {
         spinTweenRef.current = gsapWithCSS.to(icon, { rotate: 225, duration: 0.8, ease: "power4.out", overwrite: "auto" });
       } else {
@@ -31558,7 +31568,7 @@ void main() {
         const btn = toggleBtnRef.current;
         if (!btn) return;
         colorTweenRef.current?.kill();
-        if (changeMenuColorOnOpen) {
+        if (changeMenuColorOnOpen && !reducedMotion()) {
           const targetColor = opening ? openMenuButtonColor : menuButtonColor;
           colorTweenRef.current = gsapWithCSS.to(btn, {
             color: targetColor,
@@ -31586,6 +31596,11 @@ void main() {
       const inner = textInnerRef.current;
       if (!inner) return;
       textCycleAnimRef.current?.kill();
+      if (reducedMotion()) {
+        setTextLines([opening ? "Close" : "Menu"]);
+        gsapWithCSS.set(inner, { yPercent: 0 });
+        return;
+      }
       const currentLabel = opening ? "Menu" : "Close";
       const targetLabel = opening ? "Close" : "Menu";
       const cycles = 3;
@@ -31641,8 +31656,10 @@ void main() {
         }
       };
       document.addEventListener("mousedown", handleClickOutside);
+      window.addEventListener("popstate", closeMenu);
       return () => {
         document.removeEventListener("mousedown", handleClickOutside);
+        window.removeEventListener("popstate", closeMenu);
       };
     }, [closeOnClickAway, open, closeMenu]);
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)(
@@ -31694,11 +31711,32 @@ void main() {
               }
             )
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("aside", { id: "staggered-menu-panel", ref: panelRef, className: "staggered-menu-panel", "aria-hidden": !open, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "sm-panel-inner", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "sm-panel-list", role: "list", "data-numbering": displayItemNumbering || void 0, children: items && items.length ? items.map((it, idx) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { className: "sm-panel-itemWrap", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { className: "sm-panel-item", href: it.link, "aria-label": it.ariaLabel, "data-index": idx + 1, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "sm-panel-itemLabel", children: it.label }) }) }, it.label + idx)) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { className: "sm-panel-itemWrap", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "sm-panel-item", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "sm-panel-itemLabel", children: "No items" }) }) }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("aside", { id: "staggered-menu-panel", ref: panelRef, className: "staggered-menu-panel", "aria-hidden": !open, inert: !open, children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "sm-panel-inner", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "sm-panel-list", role: "list", "data-numbering": displayItemNumbering || void 0, children: items && items.length ? items.map((it, idx) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { className: "sm-panel-itemWrap", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+              "a",
+              {
+                className: "sm-panel-item",
+                href: it.link,
+                "aria-label": it.ariaLabel,
+                "data-index": idx + 1,
+                "aria-current": it.link === currentPath ? "page" : void 0,
+                onClick: closeMenu,
+                children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "sm-panel-itemLabel", children: it.label })
+              }
+            ) }, it.label + idx)) : /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { className: "sm-panel-itemWrap", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "sm-panel-item", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { className: "sm-panel-itemLabel", children: "No items" }) }) }) }),
             displaySocials && socialItems && socialItems.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "sm-socials", "aria-label": "Social links", children: [
               /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("h3", { className: "sm-socials-title", children: "Socials" }),
-              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "sm-socials-list", role: "list", children: socialItems.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { className: "sm-socials-item", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("a", { href: s.link, target: "_blank", rel: "noopener noreferrer", className: "sm-socials-link", children: s.label }) }, s.label + i)) })
+              /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("ul", { className: "sm-socials-list", role: "list", children: socialItems.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("li", { className: "sm-socials-item", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+                "a",
+                {
+                  href: s.link,
+                  target: s.link.startsWith("/") ? "_self" : "_blank",
+                  onClick: closeMenu,
+                  rel: "noopener noreferrer",
+                  className: "sm-socials-link",
+                  children: s.label
+                }
+              ) }, s.label + i)) })
             ] })
           ] }) })
         ]
@@ -31707,33 +31745,429 @@ void main() {
   };
   var StaggeredMenu_default = StaggeredMenu;
 
+  // public/index.html
+  var index_default = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">\n  <meta name="description" content="Md Arafat Hossain \u2014 full-stack developer building useful digital products.">\n  <link rel="icon" href="/assets/arafat-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/css/site.css">\n  <link rel="stylesheet" href="/css/lanyard.css">\n  <link rel="stylesheet" href="/css/portfolio.css?v=pages-1">\n  <link rel="stylesheet" href="/js/widgets.bundle.css?v=pages-1">\n  <link rel="stylesheet" href="/css/terminal-replay.css">\n  <link rel="stylesheet" href="/css/contact.css?v=contact-clean-3">\n  <link rel="stylesheet" href="/css/preloader.css?v=signature-loader-2">\n  <title>Md Arafat Hossain \u2014 Full-Stack Developer</title>\n</head>\n<body data-page="home" class="portfolio-home preloader-active">\n  <div class="site-preloader" id="site-preloader" role="status" aria-live="polite" aria-label="Loading portfolio">\n    <div class="preloader-mark"><img src="/assets/arafat-signature.svg" alt="Arafat Hossain signature"><span></span></div>\n    <p>MD ARAFAT HOSSAIN <i>\xB7</i> FULL-STACK DEVELOPER</p>\n    <div class="preloader-track"><span id="preloader-progress"></span></div>\n    <small id="preloader-status">Getting the portfolio ready\u2026</small>\n  </div>\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header class="topbar"><a class="brand" href="/" aria-label="Md Arafat Hossain, home"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><div id="gooey-nav-root"></div><div class="header-actions"><a class="header-repository button ghost" href="/repository.html">Repository</a><a class="header-login button ghost" href="/admin">Log in </a></div></header>\n  <main id="main">\n    <section id="home" class="hero wrap"><div class="hero-copy"><p class="eyebrow"><i></i> FULL-STACK DEVELOPER</p><p class="hero-name-pre">MD</p><h1 id="hero-name" class="swap-name" aria-label="Md Arafat Hossain"><span class="swap-word" aria-hidden="true">ARAFAT</span><span class="swap-word" aria-hidden="true">HOSSAIN</span></h1><h2 id="hero-designation">Full-Stack Developer <em>\xB7</em> FDE Mindset</h2><p id="hero-intro" class="lead">I build end-to-end software around real needs, from first idea to a product people can use.</p><div class="actions"><a class="button primary" href="/projects.html">Explore Projects </a><a class="button ghost" href="/about.html">About Me </a><a id="cv-link" class="button ghost" href="#" hidden>Download CV </a></div><div class="hero-meta"><span id="hero-location">Dhaka, Bangladesh</span><span>Open to opportunities</span></div></div><div class="hero-visual" aria-hidden="true"><div class="glow"></div></div><div id="lanyard-root" aria-label="Interactive swinging ID card"></div><div class="hero-scroll"><span>\u2193</span> Scroll to explore <small>BUILD \xB7 SHIP \xB7 SUPPORT</small></div></section>\n    <section id="projects" class="section wrap home-projects"><div class="section-kicker">SELECTED PROJECTS</div><div class="page-head"><div><h2>Things I\u2019ve built.</h2><p>A few projects and experiments from my developer journey.</p></div></div><div data-project-grid class="chroma-mount"></div><a class="button secondary-action" href="/projects.html">All projects </a></section>\n    <section id="folders" class="section wrap home-folders"><div class="section-kicker">MY WORKSPACE</div><div class="page-head"><div><h2>Open a folder.</h2><p>Projects, learning notes, and useful resources in one place.</p></div><a class="button secondary-action" href="/repository.html">Explore repository </a></div><div data-folder-grid></div></section>\n    <section class="section wrap home-contact"><div class="home-contact-copy"><p class="eyebrow">HAVE SOMETHING IN MIND?</p><h2>Let\u2019s build something useful.</h2><p>Open to projects, internships, and good conversations.</p></div><a class="button primary" href="/contact.html">Get in touch </a></section>\n  </main>\n  <footer class="wrap footer"><a class="brand" href="/"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><span>\xA9 <span id="year"></span> Md Arafat Hossain</span><a href="/admin">Workspace login \u2197</a></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>\n  <script src="/js/preloader.js?v=signature-loader-2" defer><\/script>\n  <script src="/js/widgets.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/lanyard.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/ambient.js?v=pages-1" defer><\/script>\n</body>\n</html>\n';
+
+  // public/about.html
+  var about_default = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">\n  <meta name="description" content="A little about me \u2014 Md Arafat Hossain">\n  <link rel="icon" href="/assets/arafat-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/css/site.css">\n  <link rel="stylesheet" href="/css/lanyard.css">\n  <link rel="stylesheet" href="/css/portfolio.css?v=pages-1">\n  <link rel="stylesheet" href="/js/widgets.bundle.css?v=pages-1">\n  <link rel="stylesheet" href="/css/terminal-replay.css">\n  <link rel="stylesheet" href="/css/contact.css?v=contact-clean-3">\n  <title>A little about me \u2014 Md Arafat Hossain</title>\n</head>\n<body data-page="about">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header class="topbar"><a class="brand" href="/" aria-label="Md Arafat Hossain, home"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><div id="gooey-nav-root"></div><div class="header-actions"><a class="header-repository button ghost" href="/repository.html">Repository</a><a class="header-login button ghost" href="/admin">Log in </a></div></header>\n  <main id="main" class="wrap subpage-main">\n    <header class="subpage-header">\n    <p class="eyebrow"><i></i> ABOUT</p>\n    <h1>A little about me<span>.</span></h1>\n    <p class="subpage-lead">I\u2019m Md Arafat Hossain, a computing student at Daffodil International University in Bangladesh. I build for the web, learn by shipping real projects, and strengthen my problem-solving through competitive programming.</p></header>\n    <section class="subpage-content" id="about-content"><div class="subpage-story"><p id="page-copy">A curious builder who likes turning unclear problems into useful, thoughtful software.</p><div data-entry-list class="entry-grid"></div></div></section>\n  </main>\n  <footer class="wrap footer"><a class="brand" href="/"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><span>\xA9 <span id="year"></span> Md Arafat Hossain</span><a href="/admin">Workspace login \u2197</a></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>\n  <script src="/js/widgets.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/lanyard.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/ambient.js?v=pages-1" defer><\/script>\n</body>\n</html>\n';
+
+  // public/education.html
+  var education_default = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">\n  <meta name="description" content="Where I\u2019m learning \u2014 Md Arafat Hossain">\n  <link rel="icon" href="/assets/arafat-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/css/site.css">\n  <link rel="stylesheet" href="/css/lanyard.css">\n  <link rel="stylesheet" href="/css/portfolio.css?v=pages-1">\n  <link rel="stylesheet" href="/js/widgets.bundle.css?v=pages-1">\n  <link rel="stylesheet" href="/css/terminal-replay.css">\n  <link rel="stylesheet" href="/css/contact.css?v=contact-clean-3">\n  <title>Where I\u2019m learning \u2014 Md Arafat Hossain</title>\n</head>\n<body data-page="education">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header class="topbar"><a class="brand" href="/" aria-label="Md Arafat Hossain, home"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><div id="gooey-nav-root"></div><div class="header-actions"><a class="header-repository button ghost" href="/repository.html">Repository</a><a class="header-login button ghost" href="/admin">Log in </a></div></header>\n  <main id="main" class="wrap subpage-main">\n    <header class="subpage-header">\n    <p class="eyebrow"><i></i> EDUCATION</p>\n    <h1>Where I\u2019m learning<span>.</span></h1>\n    <p class="subpage-lead">My academic journey and the foundations behind the work I do.</p></header>\n    <section class="subpage-content" id="education-content"><div class="subpage-story"><div data-entry-list class="entry-grid"></div></div></section>\n  </main>\n  <footer class="wrap footer"><a class="brand" href="/"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><span>\xA9 <span id="year"></span> Md Arafat Hossain</span><a href="/admin">Workspace login \u2197</a></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>\n  <script src="/js/widgets.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/lanyard.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/ambient.js?v=pages-1" defer><\/script>\n</body>\n</html>\n';
+
+  // public/experience.html
+  var experience_default = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">\n  <meta name="description" content="What I\u2019ve been working on \u2014 Md Arafat Hossain">\n  <link rel="icon" href="/assets/arafat-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/css/site.css">\n  <link rel="stylesheet" href="/css/lanyard.css">\n  <link rel="stylesheet" href="/css/portfolio.css?v=pages-1">\n  <link rel="stylesheet" href="/js/widgets.bundle.css?v=pages-1">\n  <link rel="stylesheet" href="/css/terminal-replay.css">\n  <link rel="stylesheet" href="/css/contact.css?v=contact-clean-3">\n  <title>What I\u2019ve been working on \u2014 Md Arafat Hossain</title>\n</head>\n<body data-page="experience">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header class="topbar"><a class="brand" href="/" aria-label="Md Arafat Hossain, home"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><div id="gooey-nav-root"></div><div class="header-actions"><a class="header-repository button ghost" href="/repository.html">Repository</a><a class="header-login button ghost" href="/admin">Log in </a></div></header>\n  <main id="main" class="wrap subpage-main">\n    <header class="subpage-header">\n    <p class="eyebrow"><i></i> EXPERIENCE</p>\n    <h1>What I\u2019ve been working on<span>.</span></h1>\n    <p class="subpage-lead">Practical experience, personal work, and the skills I keep sharpening.</p></header>\n    <section class="subpage-content" id="experience-content"><div class="subpage-story"><div data-entry-list class="entry-grid"></div></div></section>\n  </main>\n  <footer class="wrap footer"><a class="brand" href="/"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><span>\xA9 <span id="year"></span> Md Arafat Hossain</span><a href="/admin">Workspace login \u2197</a></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>\n  <script src="/js/widgets.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/lanyard.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/ambient.js?v=pages-1" defer><\/script>\n</body>\n</html>\n';
+
+  // public/skills.html
+  var skills_default = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">\n  <meta name="description" content="Tools I work with \u2014 Md Arafat Hossain">\n  <link rel="icon" href="/assets/arafat-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/css/site.css">\n  <link rel="stylesheet" href="/css/lanyard.css">\n  <link rel="stylesheet" href="/css/portfolio.css?v=pages-1">\n  <link rel="stylesheet" href="/js/widgets.bundle.css?v=pages-1">\n  <link rel="stylesheet" href="/css/terminal-replay.css">\n  <link rel="stylesheet" href="/css/contact.css?v=contact-clean-3">\n  <title>Tools I work with \u2014 Md Arafat Hossain</title>\n</head>\n<body data-page="skills">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header class="topbar"><a class="brand" href="/" aria-label="Md Arafat Hossain, home"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><div id="gooey-nav-root"></div><div class="header-actions"><a class="header-repository button ghost" href="/repository.html">Repository</a><a class="header-login button ghost" href="/admin">Log in </a></div></header>\n  <main id="main" class="wrap subpage-main">\n    <header class="subpage-header">\n    <p class="eyebrow"><i></i> SKILLS</p>\n    <h1>Tools I work with<span>.</span></h1>\n    <p class="subpage-lead">A growing toolkit across product engineering, web development, and AI.</p></header>\n    <section class="subpage-content" id="skills-content"><div class="subpage-filter" id="skill-filters"></div><div class="skills-grid" id="skill-list"></div></section>\n  </main>\n  <footer class="wrap footer"><a class="brand" href="/"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><span>\xA9 <span id="year"></span> Md Arafat Hossain</span><a href="/admin">Workspace login \u2197</a></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>\n  <script src="/js/widgets.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/lanyard.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/ambient.js?v=pages-1" defer><\/script>\n</body>\n</html>\n';
+
+  // public/projects.html
+  var projects_default = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">\n  <meta name="description" content="Selected work \u2014 Md Arafat Hossain">\n  <link rel="icon" href="/assets/arafat-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/css/site.css">\n  <link rel="stylesheet" href="/css/lanyard.css">\n  <link rel="stylesheet" href="/css/portfolio.css?v=pages-1">\n  <link rel="stylesheet" href="/js/widgets.bundle.css?v=pages-1">\n  <link rel="stylesheet" href="/css/terminal-replay.css">\n  <link rel="stylesheet" href="/css/contact.css?v=contact-clean-3">\n  <title>Selected work \u2014 Md Arafat Hossain</title>\n</head>\n<body data-page="projects">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header class="topbar"><a class="brand" href="/" aria-label="Md Arafat Hossain, home"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><div id="gooey-nav-root"></div><div class="header-actions"><a class="header-repository button ghost" href="/repository.html">Repository</a><a class="header-login button ghost" href="/admin">Log in </a></div></header>\n  <main id="main" class="wrap subpage-main">\n    <header class="subpage-header">\n    <p class="eyebrow"><i></i> PROJECTS</p>\n    <h1>Selected work<span>.</span></h1>\n    <p class="subpage-lead">Useful experiments and software built from real problems.</p></header>\n    <section class="subpage-content" id="projects-content"><div class="project-page-top"><div id="project-count" class="section-kicker"></div><div data-project-grid class="chroma-mount"></div></div></section>\n  </main>\n  <footer class="wrap footer"><a class="brand" href="/"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><span>\xA9 <span id="year"></span> Md Arafat Hossain</span><a href="/admin">Workspace login \u2197</a></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>\n  <script src="/js/widgets.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/lanyard.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/ambient.js?v=pages-1" defer><\/script>\n</body>\n</html>\n';
+
+  // public/contact.html
+  var contact_default = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">\n  <meta name="description" content="Contact Md Arafat Hossain about projects, opportunities, or questions.">\n  <link rel="icon" href="/assets/arafat-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/css/site.css">\n  <link rel="stylesheet" href="/css/lanyard.css">\n  <link rel="stylesheet" href="/css/portfolio.css?v=pages-1">\n  <link rel="stylesheet" href="/js/widgets.bundle.css?v=pages-1">\n  <link rel="stylesheet" href="/css/terminal-replay.css">\n  <link rel="stylesheet" href="/css/contact.css?v=contact-clean-3">\n  <title>Contact \u2014 Md Arafat Hossain</title>\n</head>\n<body data-page="contact">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header class="topbar"><a class="brand" href="/" aria-label="Md Arafat Hossain, home"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><div id="gooey-nav-root"></div><div class="header-actions"><a class="header-repository button ghost" href="/repository.html">Repository</a><a class="header-login button ghost" href="/admin">Log in </a></div></header>\n  <main id="main" class="wrap subpage-main contact-main">\n    <header class="subpage-header contact-header"><p class="eyebrow"><i></i> CONTACT</p><h1>Let\u2019s work together<span>.</span></h1><p class="subpage-lead">Have a project, opportunity, or question? Send me a note and I\u2019ll get back to you.</p></header>\n    <section class="contact-layout" id="contact-content">\n      <aside class="contact-aside">\n        <p class="contact-overline">DIRECT CONTACT</p>\n        <h2>Find me online.</h2>\n        <p>Choose the channel that works best for you, or leave a message and I\u2019ll reply.</p>\n        <div class="social-cards" id="social-cards">\n          <a class="social-card" href="#" data-social="email"><span class="social-card-orbit"></span><span class="social-card-icon">@</span><span><small>EMAIL</small><strong>Email me</strong><em>Send a message \u2197</em></span></a>\n          <a class="social-card" href="#" data-social="github"><span class="social-card-orbit"></span><span class="social-card-icon">\u2318</span><span><small>CODE & PROJECTS</small><strong>GitHub</strong><em>View my work \u2197</em></span></a>\n          <a class="social-card" href="#" data-social="linkedin"><span class="social-card-orbit"></span><span class="social-card-icon">in</span><span><small>PROFESSIONAL</small><strong>LinkedIn</strong><em>Connect with me \u2197</em></span></a>\n          <a class="social-card" href="#" data-social="facebook"><span class="social-card-orbit"></span><span class="social-card-icon">f</span><span><small>CONNECT</small><strong>Facebook</strong><em>Open profile \u2197</em></span></a>\n        </div>\n      </aside>\n      <form id="contact-form" class="contact-form contact-page-form">\n        <div class="contact-form-heading"><span>MESSAGE</span><h2>Send me a note</h2><p>I usually reply as soon as I can.</p></div>\n        <div class="form-row"><label>Your name<input name="name" autocomplete="name" placeholder="Name" required maxlength="100"></label><label>Your email<input name="replyEmail" type="email" autocomplete="email" placeholder="you@example.com" required maxlength="160"></label></div>\n        <label>What is this about?<select name="kind"><option>Project discussion</option><option>Internship or opportunity</option><option>Question</option><option>Other</option></select></label>\n        <label>Your message<textarea name="message" rows="6" required maxlength="2500" placeholder="Tell me a little about it\u2026"></textarea></label>\n        <label class="hidden-trap">Leave this empty<input name="websiteUrl" tabindex="-1" autocomplete="off"></label>\n        <div class="contact-submit"><button class="button primary" type="submit">Send message <span aria-hidden="true">\u2197</span></button><small>Your note goes to my private inbox.</small></div>\n      </form>\n    </section>\n  </main>\n  <footer class="wrap footer"><a class="brand" href="/"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><span>\xA9 <span id="year"></span> Md Arafat Hossain</span><a href="/admin">Workspace login \u2197</a></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>\n  <script src="/js/widgets.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/lanyard.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/ambient.js?v=pages-1" defer><\/script>\n</body>\n</html>\n';
+
+  // public/repository.html
+  var repository_default = '<!doctype html>\n<html lang="en">\n<head>\n  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090611">\n  <meta name="description" content="Projects, notes, and resources shared by Md Arafat Hossain.">\n  <link rel="icon" href="/assets/arafat-mark.svg"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">\n  <link rel="stylesheet" href="/css/site.css">\n  <link rel="stylesheet" href="/css/lanyard.css">\n  <link rel="stylesheet" href="/css/portfolio.css?v=pages-1">\n  <link rel="stylesheet" href="/js/widgets.bundle.css?v=pages-1">\n  <link rel="stylesheet" href="/css/terminal-replay.css">\n  <link rel="stylesheet" href="/css/contact.css?v=contact-clean-3">\n  <title>Public Repository \u2014 Md Arafat Hossain</title>\n</head>\n<body data-page="repository">\n  <a class="skip-link" href="#main">Skip to content</a>\n  <header class="topbar"><a class="brand" href="/" aria-label="Md Arafat Hossain, home"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><div id="gooey-nav-root"></div><div class="header-actions"><a class="header-repository button ghost" href="/repository.html">Repository</a><a class="header-login button ghost" href="/admin">Log in </a></div></header>\n  <main id="main" class="wrap repository-page">\n    <p class="eyebrow"><i></i> PUBLIC REPOSITORY</p>\n    <h1>Files & resources<span>.</span></h1><p>Browse published projects, notes, images, and useful resources.</p>\n    <div class="repo-toolbar"><input id="repo-search" aria-label="Search repository" placeholder="Search resources"><select id="repo-type" aria-label="Filter by file type"><option value="all">All types</option></select></div>\n    <p id="repo-path" class="repo-path">All resources</p>\n    <portfolio-folders></portfolio-folders>\n    <div id="repo-list" class="repo-grid"><p class="empty">Loading repository\u2026</p></div>\n  </main>\n  <footer class="wrap footer"><a class="brand" href="/"><img src="/assets/arafat-signature.svg" alt=""><span><b>MD ARAFAT HOSSAIN</b><small>FULL-STACK DEVELOPER</small></span></a><span>\xA9 <span id="year"></span> Md Arafat Hossain</span><a href="/admin">Workspace login \u2197</a></footer><div id="toast" class="toast" role="status" aria-live="polite"></div>\n  <script src="/js/widgets.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/lanyard.bundle.js?v=pages-1" defer><\/script>\n  <script src="/js/ambient.js?v=pages-1" defer><\/script>\n</body>\n</html>\n';
+
+  // public/js/navigation.js
+  var navigationTime = 520;
+  var exitTime = navigationTime * 0.32;
+  var pages = [
+    { label: "Home", href: "/", html: index_default, ariaLabel: "Go to home page" },
+    { label: "About", href: "/about.html", html: about_default, ariaLabel: "About Arafat" },
+    { label: "Education", href: "/education.html", html: education_default },
+    { label: "Experience", href: "/experience.html", html: experience_default },
+    { label: "Skills", href: "/skills.html", html: skills_default },
+    { label: "Projects", href: "/projects.html", html: projects_default },
+    { label: "Repository", href: "/repository.html", html: repository_default, ariaLabel: "Public repository" },
+    { label: "Contact", href: "/contact.html", html: contact_default }
+  ];
+  function pageFor(url) {
+    if (url.origin !== location.origin) return;
+    const path = url.pathname === "/index.html" ? "/" : url.pathname;
+    return pages.find((page) => page.href === path);
+  }
+  function preparePages(current) {
+    const parser = new DOMParser();
+    const footer = document.querySelector(".footer");
+    for (const page of pages) {
+      const source = page === current ? document : parser.parseFromString(page.html, "text/html");
+      page.main = source.querySelector("main");
+      page.main.tabIndex = -1;
+      page.title = source.title;
+      page.description = source.querySelector('meta[name="description"]').content;
+      if (page !== current) {
+        page.main.hidden = true;
+        page.main.removeAttribute("id");
+        footer.before(page.main);
+      }
+    }
+    current.main.id = "main";
+    document.getElementById("year").textContent = (/* @__PURE__ */ new Date()).getFullYear();
+  }
+  function startNavigation(renderMenu) {
+    let current = pageFor(location);
+    preparePages(current);
+    const description = document.querySelector('meta[name="description"]');
+    const repositoryButton = document.querySelector(".header-repository");
+    const reducedMotion2 = matchMedia("(prefers-reduced-motion: reduce)");
+    const scrollPositions = /* @__PURE__ */ new Map();
+    let entry = history.state?.entry ?? 0;
+    let route = location.pathname + location.search;
+    let animation;
+    history.scrollRestoration = "manual";
+    history.replaceState({ entry }, "");
+    function select(page) {
+      renderMenu(page);
+      if (page.href === repositoryButton.pathname) repositoryButton.setAttribute("aria-current", "page");
+      else repositoryButton.removeAttribute("aria-current");
+    }
+    select(current);
+    function changePage(url, restore = false) {
+      const next = pageFor(url);
+      route = url.pathname + url.search;
+      const direction = Math.sign(pages.indexOf(next) - pages.indexOf(current)) || 1;
+      scrollPositions.set(entry, window.scrollY);
+      if (restore) {
+        entry = history.state?.entry ?? 0;
+      } else {
+        entry += 1;
+        history.pushState({ entry }, "", url);
+      }
+      select(next);
+      const previous = getComputedStyle(current.main);
+      const start = { opacity: previous.opacity, transform: previous.transform };
+      animation?.cancel();
+      document.body.classList.remove("home-entering");
+      const animate = !reducedMotion2.matches && !!current.main.animate;
+      function reveal() {
+        current.main.hidden = true;
+        current.main.removeAttribute("id");
+        current = next;
+        current.main.id = "main";
+        current.main.hidden = false;
+        document.body.dataset.page = current.label.toLowerCase();
+        document.body.classList.toggle("portfolio-home", current.href === "/");
+        document.title = current.title;
+        description.content = current.description;
+        window.dispatchEvent(new Event("portfolio:page"));
+        current.main.focus({ preventScroll: true });
+        const anchor = url.hash && document.getElementById(url.hash.slice(1));
+        if (anchor) anchor.scrollIntoView({ behavior: "instant" });
+        else window.scrollTo({ top: restore ? scrollPositions.get(entry) || 0 : 0, behavior: "instant" });
+        if (animate) {
+          animation = current.main.animate([
+            { opacity: 0, transform: `translateX(${direction * 24}px)` },
+            { opacity: 1, transform: "none" }
+          ], { duration: navigationTime - exitTime, easing: "cubic-bezier(.2,.8,.2,1)" });
+        }
+      }
+      if (!animate) return reveal();
+      const exit = current.main.animate([
+        start,
+        { opacity: 0, transform: `translateX(${-direction * 14}px)` }
+      ], { duration: exitTime, easing: "ease-in", fill: "forwards" });
+      animation = exit;
+      exit.onfinish = () => {
+        if (animation !== exit) return;
+        exit.cancel();
+        reveal();
+      };
+    }
+    function navigate(href) {
+      const url = new URL(href, location.href);
+      if (url.href === location.href) {
+        window.scrollTo({ top: 0, behavior: reducedMotion2.matches ? "instant" : "smooth" });
+        return;
+      }
+      changePage(url);
+    }
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const link2 = event.target.closest("a[href]");
+      if (!link2 || link2.hasAttribute("download") || link2.target && link2.target !== "_self") return;
+      if (!pageFor(link2) || link2.getAttribute("href").startsWith("#")) return;
+      event.preventDefault();
+      if (link2.matches(".button") && !reducedMotion2.matches) {
+        link2.animate?.([{ scale: "1" }, { scale: ".94" }, { scale: "1" }], {
+          duration: exitTime,
+          easing: "ease-out"
+        });
+      }
+      navigate(link2.href);
+    });
+    window.addEventListener("popstate", () => {
+      if (route === location.pathname + location.search) return;
+      changePage(new URL(location.href), true);
+    });
+    return navigate;
+  }
+
+  // public/js/home.js
+  var esc = (value) => String(value ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  var splitName = (name) => {
+    const words = String(name || "Md Arafat Hossain").trim().split(/\s+/);
+    if (words[0]?.toLowerCase() === "md") words.shift();
+    const family = words.pop() || "";
+    return words.length ? [words.join(" "), family] : [family, ""];
+  };
+  function swappedWord(text, alternate) {
+    return `<span class="swap-word" aria-hidden="true">${[...text].map((letter, i) => `<span class="swap-letter" style="--letter-index:${i}"><span class="swap-face">${letter === " " ? "&nbsp;" : esc(letter)}</span><span class="swap-face swap-face-back">${esc([...alternate][i] || letter)}</span></span>`).join("")}</span>`;
+  }
+  function renderHome(profile) {
+    const name = profile.name || "Md Arafat Hossain";
+    const [first, last] = splitName(name);
+    const heading = document.querySelector("#hero-name");
+    heading.innerHTML = swappedWord(first.toUpperCase(), "BUILDS") + (last ? swappedWord(last.toUpperCase(), "CREATOR") : "");
+    heading.setAttribute("aria-label", name);
+    document.querySelector(".hero-name-pre").textContent = /^md\b/i.test(name) ? "MD" : "";
+    document.querySelector("#hero-intro").textContent = profile.intro || "";
+    const designation = document.querySelector("#hero-designation");
+    designation.replaceChildren();
+    String(profile.designation || "").split("\xB7").forEach((part, index) => {
+      if (index) {
+        const divider = document.createElement("em");
+        divider.textContent = "\xB7";
+        designation.append(" ", divider, " ");
+      }
+      designation.append(part.trim());
+    });
+    const location2 = document.querySelector("#hero-location");
+    location2.textContent = profile.location || "";
+    location2.hidden = !profile.location;
+    const cv = document.querySelector("#cv-link");
+    if (profile.cvUrl) {
+      cv.href = profile.cvUrl;
+      cv.hidden = false;
+    }
+    return name + " \u2014 Full-Stack Developer";
+  }
+
+  // public/js/subpage.js
+  var $ = (s) => document.querySelector(s);
+  var esc2 = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+  function card(item) {
+    return `<article class="entry-card"><p class="meta">${esc2(item.meta || "")}</p><h3>${esc2(item.title)}</h3><p>${esc2(item.description || "")}</p>${item.url ? `<a class="project-detail-link" href="${esc2(item.url)}" target="_blank" rel="noreferrer">Learn more \u2197</a>` : ""}</article>`;
+  }
+  function skills(items) {
+    const root = $("#skill-list"), filter = $("#skill-filters");
+    if (!root || !filter) return;
+    const groups = ["All", ...new Set(items.map((x) => x.meta || "Other"))];
+    filter.innerHTML = groups.map((g, i) => `<button class="${i === 0 ? "active" : ""}" data-filter="${esc2(g)}">${esc2(g)}</button>`).join("");
+    const icons = { "javascript": "\u{1F7E8}", "js": "\u{1F7E8}", "react": "\u269B\uFE0F", "html": "\u{1F310}", "css": "\u{1F3A8}", "node": "\u{1F7E2}", "python": "\u{1F40D}", "git": "\u{1F33F}", "sql": "\u{1F5C4}\uFE0F", "typescript": "\u{1F537}" };
+    const draw = (g) => root.innerHTML = items.filter((x) => g === "All" || (x.meta || "Other") === g).map((x) => {
+      const key = x.title.toLowerCase();
+      const icon = Object.entries(icons).find(([k]) => key.includes(k))?.[1] || "\u2726";
+      return `<article class="skill-card"><span class="skill-symbol" aria-hidden="true">${icon}</span><strong>${esc2(x.title)}</strong></article>`;
+    }).join("") || '<p class="empty">No skills added yet.</p>';
+    draw("All");
+    filter.addEventListener("click", (e) => {
+      const b = e.target.closest("[data-filter]");
+      if (!b) return;
+      filter.querySelectorAll("button").forEach((x) => x.classList.toggle("active", x === b));
+      draw(b.dataset.filter);
+    });
+  }
+  function renderSubpages({ content, profile }) {
+    const about = content.find((item) => item.section === "about");
+    if (about) $("#page-copy").textContent = about.description;
+    $("#about-content [data-entry-list]").innerHTML = [
+      { title: "How I work", meta: "APPROACH", description: "Understand the context, identify a clear next step, build carefully, and keep improving from feedback." },
+      { title: "Outside the editor", meta: "PERSONAL", description: "I enjoy solving programming problems, learning new tools, and exploring ideas by building small experiments." }
+    ].map(card).join("");
+    for (const section of ["education", "experience"]) {
+      const entries = content.filter((item) => item.section === section);
+      $(`#${section}-content [data-entry-list]`).innerHTML = entries.map(card).join("") || '<p class="empty">Details will be added here soon.</p>';
+    }
+    skills(content.filter((item) => item.section === "skills"));
+    const socials = {
+      email: profile.email && "mailto:" + profile.email,
+      github: profile.github,
+      linkedin: profile.linkedin,
+      facebook: profile.facebook
+    };
+    document.querySelectorAll("[data-social]").forEach((link2) => {
+      const key = link2.dataset.social;
+      if (!socials[key]) {
+        link2.style.display = "none";
+        return;
+      }
+      link2.href = socials[key];
+      link2.target = key === "email" ? "_self" : "_blank";
+      link2.rel = "noreferrer";
+      link2.querySelector("em").textContent = key === "email" ? "Send me an email" : "Open profile \u2197";
+    });
+  }
+  function bindContactForm() {
+    const toast = $("#toast");
+    $("#contact-form").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const form = event.currentTarget;
+      const values = new FormData(form);
+      if (values.get("websiteUrl")) return;
+      const kind = values.get("kind");
+      const type = kind === "Project discussion" ? "project" : "hire";
+      const details = type === "project" ? {
+        projectType: "Other",
+        budget: "Flexible",
+        timeline: "Flexible",
+        description: values.get("message")
+      } : {
+        company: kind === "Internship or opportunity" ? "Opportunity inquiry" : "Personal contact",
+        role: kind,
+        employmentType: "Other",
+        message: values.get("message")
+      };
+      const button = form.querySelector("button");
+      button.disabled = true;
+      try {
+        const response = await fetch("/api/contact", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            type,
+            name: values.get("name"),
+            email: values.get("replyEmail"),
+            websiteUrl: values.get("websiteUrl"),
+            details
+          })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not send.");
+        toast.textContent = "Thanks \u2014 your message is in my workspace inbox.";
+        form.reset();
+      } catch (error) {
+        toast.textContent = error.message;
+      } finally {
+        button.disabled = false;
+        toast.classList.add("show");
+        setTimeout(() => toast.classList.remove("show"), 3500);
+      }
+    });
+  }
+
+  // public/js/repository.js
+  var folderUrl = (id) => "/repository.html" + (id ? "?folder=" + encodeURIComponent(id) : "");
+  function element(tag, value) {
+    const node = document.createElement(tag);
+    node.textContent = value;
+    return node;
+  }
+  function setupRepository(items, navigate) {
+    const search = document.querySelector("#repo-search");
+    const type = document.querySelector("#repo-type");
+    const list = document.querySelector("#repo-list");
+    const path = document.querySelector("#repo-path");
+    const folders = document.querySelector("portfolio-folders");
+    let current;
+    function folderModel(visibleFolders) {
+      return {
+        resources: items,
+        folders: visibleFolders,
+        openFolder: (id) => navigate(folderUrl(id)),
+        openFile: (id) => {
+          const file = items.find((item) => item.id === id);
+          if (file?.url) location.assign(file.url);
+        }
+      };
+    }
+    function draw() {
+      const query = search.value.trim().toLowerCase();
+      const matches = items.filter((item) => (item.parentId || "") === current && (type.value === "all" || item.kind === "file" && item.type === type.value) && [item.name, item.description].join(" ").toLowerCase().includes(query)).sort((a, b) => a.name.localeCompare(b.name));
+      const visibleFolders = matches.filter((item) => item.kind === "folder");
+      folders.model = folderModel(visibleFolders);
+      list.replaceChildren();
+      for (const file of matches.filter((item) => item.kind === "file")) {
+        const card2 = element("article", "");
+        card2.className = "repo-item";
+        const link2 = element("a", "Open or download \u2197");
+        link2.href = file.url;
+        card2.append(element("small", file.type || "File"), element("h3", file.name), element("p", file.description || ""), link2);
+        list.append(card2);
+      }
+      if (!matches.length) list.append(element("p", query || type.value !== "all" ? "No matching resources." : "This folder is empty."));
+    }
+    function openFolder() {
+      const folderId = location.pathname === "/repository.html" ? new URLSearchParams(location.search).get("folder") || "" : "";
+      if (folderId === current) return;
+      current = folderId;
+      search.value = "";
+      type.replaceChildren(new Option("All types", "all"));
+      search.disabled = type.disabled = false;
+      const active = items.find((item) => item.id === current && item.kind === "folder");
+      const trail = [];
+      for (let folder = active; folder; folder = items.find((item) => item.id === folder.parentId)) trail.unshift(folder);
+      path.replaceChildren();
+      for (const folder of [{ id: "", name: "All resources" }, ...trail]) {
+        const link2 = element("a", folder.name);
+        link2.href = folderUrl(folder.id);
+        if (path.childNodes.length) path.append(" / ");
+        path.append(link2);
+      }
+      if (current && !active) {
+        folders.model = folderModel([]);
+        list.textContent = "This folder is unavailable.";
+        search.disabled = type.disabled = true;
+        return;
+      }
+      const types = new Set(items.filter((item) => (item.parentId || "") === current && item.kind === "file").map((item) => item.type).filter(Boolean));
+      for (const value of [...types].sort()) type.add(new Option(value, value));
+      draw();
+    }
+    search.addEventListener("input", draw);
+    type.addEventListener("change", draw);
+    window.addEventListener("portfolio:page", () => {
+      if (location.pathname === "/repository.html") openFolder();
+    });
+    openFolder();
+    return folderModel(items.filter((item) => item.kind === "folder" && !item.parentId));
+  }
+
   // public/js/widgets-entry.jsx
   var import_jsx_runtime6 = __toESM(require_jsx_runtime(), 1);
-  var menuItems = [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about.html" },
-    { label: "Education", href: "/education.html" },
-    { label: "Experience", href: "/experience.html" },
-    { label: "Skills", href: "/skills.html" },
-    { label: "Projects", href: "/projects.html" },
-    { label: "Contact", href: "/contact.html" }
-  ];
+  var menuItems = pages.filter((page) => page.href !== "/repository.html");
   var menuItemsMobile = [
-    { label: "Home", ariaLabel: "Go to home page", link: "/" },
-    { label: "About", ariaLabel: "About Arafat", link: "/about.html" },
-    { label: "Education", ariaLabel: "Education", link: "/education.html" },
-    { label: "Experience", ariaLabel: "Experience", link: "/experience.html" },
-    { label: "Skills", ariaLabel: "Skills", link: "/skills.html" },
-    { label: "Projects", ariaLabel: "Projects", link: "/projects.html" },
-    { label: "Repository", ariaLabel: "Public repository", link: "/repository.html" },
-    { label: "Contact", ariaLabel: "Contact", link: "/contact.html" },
+    ...pages.map(({ label, href, ariaLabel }) => ({ label, link: href, ariaLabel: ariaLabel || label })),
     { label: "Log in", ariaLabel: "Log in to workspace", link: "/admin" }
   ];
-  function Navigation() {
-    const current = menuItems.findIndex((item) => item.href === (location.pathname === "/" ? "/" : location.pathname));
+  function Navigation({ page }) {
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gooey-nav-mount", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(GooeyNav_default, { items: menuItems, initialActiveIndex: Math.max(0, current), theme: "dark", size: "sm", frame: true, colors: ["#c3a3ff", "#8256bf"], color: "#c5a6ff", activeTextColor: "#180f22", particleCount: 9, spread: 38, animationTime: 520, hoverEffect: true }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "mobile-staggered-menu", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(StaggeredMenu_default, { position: "right", colors: ["#311943", "#160e20"], items: menuItemsMobile, socialItems: [{ label: "GitHub", link: "https://github.com" }, { label: "Email", link: "/contact.html" }], displaySocials: true, displayItemNumbering: true, menuButtonColor: "#eadcff", openMenuButtonColor: "#eadcff", changeMenuColorOnOpen: true, accentColor: "#c5a1ff", logoUrl: "/assets/arafat-mark.svg", isFixed: true, closeOnClickAway: true }) })
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "gooey-nav-mount", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        GooeyNav_default,
+        {
+          items: menuItems,
+          activeIndex: menuItems.indexOf(page),
+          theme: "dark",
+          size: "sm",
+          frame: true,
+          colors: ["#c3a3ff", "#8256bf"],
+          color: "#c5a6ff",
+          activeTextColor: "#180f22",
+          particleCount: 9,
+          spread: 38,
+          animationTime: navigationTime,
+          hoverEffect: true
+        }
+      ) }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "mobile-staggered-menu", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+        StaggeredMenu_default,
+        {
+          position: "right",
+          colors: ["#311943", "#160e20"],
+          items: menuItemsMobile,
+          currentPath: page.href,
+          socialItems: [{ label: "GitHub", link: "https://github.com" }, { label: "Email", link: "/contact.html" }],
+          displaySocials: true,
+          displayItemNumbering: true,
+          menuButtonColor: "#eadcff",
+          openMenuButtonColor: "#eadcff",
+          changeMenuColorOnOpen: true,
+          accentColor: "#c5a1ff",
+          logoUrl: "/assets/arafat-mark.svg",
+          isFixed: true,
+          closeOnClickAway: true
+        }
+      ) })
     ] });
   }
   var projectImage = (item) => {
@@ -31743,19 +32177,25 @@ void main() {
   var palette = ["#c5a1ff", "#9b75e2", "#7f9cff", "#dda1ff", "#91d6c5"];
   function ProjectGrid({ projects }) {
     const showcase = projects.length ? projects : [{ title: "Developer Portfolio & Workspace", description: "The site you are browsing: a full-stack portfolio with an interactive 3D ID card, private resource library, and a personal task workspace.", meta: "Full-stack \xB7 3D \xB7 Express", url: "/" }];
-    const cards = showcase.map((item, i) => ({
-      image: projectImage(item),
-      title: item.title,
-      subtitle: item.meta || "Selected build",
-      accent: palette[i % palette.length],
-      url: item.github || item.url || "/projects.html",
-      description: item.description
-    }));
+    const cards = showcase.map((item, i) => {
+      const url = item.github || item.url || "/projects.html";
+      const destination = document.createElement("a");
+      destination.href = url;
+      return {
+        image: projectImage(item),
+        title: item.title,
+        subtitle: item.meta || "Selected build",
+        accent: palette[i % palette.length],
+        url,
+        description: item.description,
+        target: pageFor(destination) ? "_self" : "_blank"
+      };
+    });
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ChromaGrid_default, { items: cards, columns: 3, minCardWidth: 240, gap: 18, radius: 320, softness: 0.68, damping: 0.5, grayscale: 0.72, dim: 0.1, glow: 0.65, borderGlow: 1, frame: true, theme: "dark" });
   }
   function Metrics({ data }) {
     const projects = Math.max(1, data.content.filter((x) => x.section === "projects").length);
-    const skills = data.content.filter((x) => x.section === "skills").length;
+    const skills2 = data.content.filter((x) => x.section === "skills").length;
     const folders = data.resources.filter((x) => x.kind === "folder").length;
     return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "metrics-grid", children: [
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { children: [
@@ -31763,55 +32203,112 @@ void main() {
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Projects" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Counter_default, { value: skills, fontSize: "clamp(32px,4vw,54px)", fontWeight: 700, textColor: "#d0b5ff" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Counter_default, { value: skills2, fontSize: "clamp(32px,4vw,54px)", fontWeight: 700, textColor: "#d0b5ff" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Skills & tools" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Counter_default, { value: folders || 3, fontSize: "clamp(32px,4vw,54px)", fontWeight: 700, textColor: "#d0b5ff" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Counter_default, { value: folders, fontSize: "clamp(32px,4vw,54px)", fontWeight: 700, textColor: "#d0b5ff" }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "Open folders" })
       ] })
     ] });
   }
-  function ResourceFolders({ data }) {
-    const parent = new URLSearchParams(location.search).get("folder");
-    const resources = data.resources.filter((x) => x.kind === "folder" && x.visibility === "public" && x.published && (x.parentId || "") === (parent || ""));
-    const folders = resources.length ? resources : [
-      { id: "projects", name: "Projects", children: [{ title: "Web applications", description: "Selected builds and demos." }, { title: "Source code", description: "GitHub projects and experiments." }] },
-      { id: "learning", name: "Learning", children: [{ title: "Programming", description: "Practice, notes, and problem solving." }, { title: "Engineering", description: "Tools and techniques I am learning." }] },
-      { id: "resources", name: "Resources", children: [{ title: "Notes", description: "Useful notes and references." }, { title: "Downloads", description: "Public files and documents." }] }
-    ];
-    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "folder-grid", children: folders.map((folder, i) => {
-      const nested = folder.children || data.resources.filter((item) => item.parentId === folder.id).map((item) => ({ id: item.id, kind: item.kind, title: item.name, description: item.description || item.type, image: item.kind === "file" ? item.url : void 0, url: item.kind === "file" ? item.url : void 0 }));
-      const pages = (nested.length ? nested : [{ title: "Open folder", description: "Browse this collection in the public repository." }]).slice(0, 6);
+  function ResourceFolders({ folders, resources, openFolder, openFile, workspace }) {
+    return /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "folder-grid", children: folders.map((folder, index) => {
+      const children = resources.filter((item) => item.parentId === folder.id);
+      const pages2 = children.slice(0, 6).map((item) => ({
+        id: item.id,
+        kind: item.kind,
+        title: item.name,
+        description: item.description || item.type,
+        image: !workspace && /^(png|jpe?g|webp|gif|avif)$/i.test(item.type) ? item.url : void 0
+      }));
       return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("article", { className: "folder-card", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Folder_default, { mode: "book", variant: i === 1 ? "glass" : "solid", layout: "spread", color: palette[i % palette.length], label: folder.name, items: pages, theme: "dark", size: 0.68, onItemClick: (item) => {
-          if (item?.kind === "folder") location.href = `/repository.html?folder=${encodeURIComponent(item.id)}`;
-          else if (item?.url) window.open(item.url, "_blank", "noopener");
-          else if (item?.id) location.href = `/repository.html?folder=${encodeURIComponent(item.id)}`;
-          else location.href = "/repository.html";
-        } }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("p", { children: folder.description || `${pages.length} items \xB7 click to explore` })
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          Folder_default,
+          {
+            mode: "book",
+            layout: "spread",
+            color: palette[index % palette.length],
+            variant: index % 3 === 1 ? "glass" : "solid",
+            label: folder.name,
+            items: pages2,
+            theme: "dark",
+            size: 0.68,
+            onItemClick: (item) => item.kind === "folder" ? openFolder(item.id) : openFile(item.id)
+          }
+        ),
+        workspace ? /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("button", { type: "button", className: "folder-link", onClick: () => openFolder(folder.id), children: [
+          folder.name,
+          " \u2197"
+        ] }) : /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("a", { className: "folder-link", href: folderUrl(folder.id), children: [
+          folder.name,
+          " \u2197"
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("p", { children: [
+          children.length,
+          " ",
+          children.length === 1 ? "item" : "items",
+          workspace ? " \xB7 " + (folder.published && folder.visibility === "public" ? "Published" : "Private") : ""
+        ] })
       ] }, folder.id);
     }) });
   }
-  function mount(id, node) {
-    const root = document.getElementById(id);
-    if (root) (0, import_client.createRoot)(root).render(node);
-  }
-  mount("gooey-nav-root", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Navigation, {}));
-  var dataPromise = fetch("/api/site").then((r) => r.json()).catch(() => ({ profile: {}, content: [], resources: [] }));
-  dataPromise.then((data) => {
-    const projects = data.content.filter((x) => x.section === "projects" && x.published !== false);
-    mount("metrics-root", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Metrics, { data }));
-    document.querySelectorAll("[data-project-grid]").forEach((el) => (0, import_client.createRoot)(el).render(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ProjectGrid, { projects })));
-    document.querySelectorAll("[data-folder-grid]").forEach((el) => (0, import_client.createRoot)(el).render(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ResourceFolders, { data })));
-    const count = document.querySelector("[data-project-count]");
-    if (count) {
-      const total = Math.max(1, projects.length);
-      count.textContent = `${total} featured project${total === 1 ? "" : "s"}`;
+  var PortfolioFolders = class extends HTMLElement {
+    connectedCallback() {
+      this.root = (0, import_client.createRoot)(this);
+      this.renderFolders();
     }
-    window.dispatchEvent(new Event("portfolio:content-ready"));
-  });
+    disconnectedCallback() {
+      this.root?.unmount();
+      this.root = null;
+    }
+    set model(value) {
+      this.folderModel = value;
+      this.renderFolders();
+    }
+    renderFolders() {
+      if (!this.root || !this.folderModel) return;
+      this.root.render(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ResourceFolders, { ...this.folderModel }));
+    }
+  };
+  customElements.define("portfolio-folders", PortfolioFolders);
+  function renderPortfolio(data, navigate) {
+    const home = pages[0];
+    home.title = renderHome(data.profile);
+    if (!home.main.hidden) document.title = home.title;
+    renderSubpages(data);
+    const metrics = document.getElementById("metrics-root");
+    if (metrics) (0, import_client.createRoot)(metrics).render(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Metrics, { data }));
+    const projects = data.content.filter((item) => item.section === "projects" && item.published !== false);
+    document.querySelectorAll("[data-project-grid]").forEach((grid2) => {
+      (0, import_client.createRoot)(grid2).render(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ProjectGrid, { projects }));
+    });
+    const total = Math.max(1, projects.length);
+    document.getElementById("project-count").textContent = `${total} FEATURED PROJECT${total === 1 ? "" : "S"} \xB7 MOVE THE POINTER TO REVEAL`;
+    const model = setupRepository(data.resources, navigate);
+    const grid = document.querySelector("[data-folder-grid]");
+    if (model.folders.length) (0, import_client.createRoot)(grid).render(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(ResourceFolders, { ...model }));
+    else grid.textContent = "No public folders yet.";
+  }
+  var navigation2 = document.getElementById("gooey-nav-root");
+  if (navigation2) {
+    const root = (0, import_client.createRoot)(navigation2);
+    const navigate = startNavigation((page) => root.render(/* @__PURE__ */ (0, import_jsx_runtime6.jsx)(Navigation, { page })));
+    bindContactForm();
+    window.portfolioData = fetch("/api/site", { cache: "no-store" }).then((response) => {
+      if (!response.ok) throw new Error("Site unavailable");
+      return response.json();
+    });
+    window.portfolioData.then((data) => renderPortfolio(data, navigate)).catch((error) => {
+      console.error(error);
+      document.querySelectorAll("[data-folder-grid], #repo-list, [data-entry-list], #skill-list, [data-project-grid]").forEach((element2) => {
+        element2.textContent = "Could not load this content. Refresh to try again.";
+      });
+    }).finally(() => {
+      window.dispatchEvent(new Event("portfolio:profile-ready"));
+      window.dispatchEvent(new Event("portfolio:content-ready"));
+    });
+  }
 })();
 /*! Bundled license information:
 

@@ -1,14 +1,83 @@
-const esc = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let items = [];
-const search = document.querySelector('#repo-search'), type = document.querySelector('#repo-type'), list = document.querySelector('#repo-list'), path = document.querySelector('#repo-path');
-const current = new URLSearchParams(location.search).get('folder');
-function draw(){
-  const query=search.value.toLowerCase().trim();
-  const selected=items.filter(item=>(item.parentId||'')===(current||'')&&item.kind==='file'&&(!query||`${item.name} ${item.description||''}`.toLowerCase().includes(query))&&(type.value==='all'||item.type===type.value)).sort((a,b)=>a.name.localeCompare(b.name));
-  const folders=items.filter(item=>item.kind==='folder'&&item.parentId===(current||'')).sort((a,b)=>a.name.localeCompare(b.name));
-  const folderCards=folders.map(item=>`<article class="repo-item repo-folder"><small>FOLDER · ${esc(item.updated||'')}</small><h3>${esc(item.name)}</h3><p>${esc(item.description||'Open this collection.')}</p><a href="/repository.html?folder=${encodeURIComponent(item.id)}">Open folder ↗</a></article>`).join('');
-  const fileCards=selected.map(item=>`<article class="repo-item"><small>${esc(item.type||'FILE')} · ${esc(item.updated||'')}</small><h3>${esc(item.name)}</h3><p>${esc(item.description||'')}</p><a href="${esc(item.url)}" ${String(item.type).toUpperCase()==='PDF'?'target="_blank" rel="noreferrer"':'download'}>Open or download ↗</a></article>`).join('');
-  list.innerHTML=folderCards+fileCards||'<p class="empty">This folder is empty, or no public files match.</p>';
+export const folderUrl = id => '/repository.html' + (id ? '?folder=' + encodeURIComponent(id) : '');
+
+function element(tag, value) {
+  const node = document.createElement(tag);
+  node.textContent = value;
+  return node;
 }
-fetch('/api/site').then(response=>response.json()).then(data=>{items=(data.resources||[]).filter(item=>item.published&&item.visibility==='public');const active=items.find(item=>item.id===current);path.innerHTML=current?`<a href="/repository.html">All resources</a> / ${esc(active?.name||'Folder')}`:'All public folders and files';const types=[...new Set(items.filter(item=>item.kind==='file'&&(item.parentId||'')===(current||'')).map(item=>item.type))].sort();type.innerHTML='<option value="all">All types</option>'+types.map(value=>`<option>${esc(value)}</option>`).join('');draw();}).catch(()=>list.innerHTML='<p class="empty">The repository is currently unavailable.</p>');
-search.addEventListener('input',draw);type.addEventListener('change',draw);
+
+export function setupRepository(items, navigate) {
+  const search = document.querySelector('#repo-search');
+  const type = document.querySelector('#repo-type');
+  const list = document.querySelector('#repo-list');
+  const path = document.querySelector('#repo-path');
+  const folders = document.querySelector('portfolio-folders');
+  let current;
+
+  function folderModel(visibleFolders) {
+    return {
+      resources: items,
+      folders: visibleFolders,
+      openFolder: id => navigate(folderUrl(id)),
+      openFile: id => {
+        const file = items.find(item => item.id === id);
+        if (file?.url) location.assign(file.url);
+      }
+    };
+  }
+
+  function draw() {
+    const query = search.value.trim().toLowerCase();
+    const matches = items.filter(item => (item.parentId || '') === current &&
+      (type.value === 'all' || (item.kind === 'file' && item.type === type.value)) &&
+      [item.name, item.description].join(' ').toLowerCase().includes(query)).sort((a,b) => a.name.localeCompare(b.name));
+    const visibleFolders = matches.filter(item => item.kind === 'folder');
+    folders.model = folderModel(visibleFolders);
+    list.replaceChildren();
+    for (const file of matches.filter(item => item.kind === 'file')) {
+      const card = element('article', '');
+      card.className = 'repo-item';
+      const link = element('a', 'Open or download ↗');
+      link.href = file.url;
+      card.append(element('small', file.type || 'File'), element('h3', file.name), element('p', file.description || ''), link);
+      list.append(card);
+    }
+    if (!matches.length) list.append(element('p', query || type.value !== 'all' ? 'No matching resources.' : 'This folder is empty.'));
+  }
+
+  function openFolder() {
+    const folderId = location.pathname === '/repository.html' ? new URLSearchParams(location.search).get('folder') || '' : '';
+    if (folderId === current) return;
+    current = folderId;
+    search.value = '';
+    type.replaceChildren(new Option('All types', 'all'));
+    search.disabled = type.disabled = false;
+    const active = items.find(item => item.id === current && item.kind === 'folder');
+    const trail = [];
+    for (let folder = active; folder; folder = items.find(item => item.id === folder.parentId)) trail.unshift(folder);
+    path.replaceChildren();
+    for (const folder of [{ id:'', name:'All resources' }, ...trail]) {
+      const link = element('a', folder.name);
+      link.href = folderUrl(folder.id);
+      if (path.childNodes.length) path.append(' / ');
+      path.append(link);
+    }
+    if (current && !active) {
+      folders.model = folderModel([]);
+      list.textContent = 'This folder is unavailable.';
+      search.disabled = type.disabled = true;
+      return;
+    }
+    const types = new Set(items.filter(item => (item.parentId || '') === current && item.kind === 'file').map(item => item.type).filter(Boolean));
+    for (const value of [...types].sort()) type.add(new Option(value, value));
+    draw();
+  }
+
+  search.addEventListener('input', draw);
+  type.addEventListener('change', draw);
+  window.addEventListener('portfolio:page', () => {
+    if (location.pathname === '/repository.html') openFolder();
+  });
+  openFolder();
+  return folderModel(items.filter(item => item.kind === 'folder' && !item.parentId));
+}

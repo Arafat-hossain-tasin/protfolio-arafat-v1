@@ -52,6 +52,22 @@
   background: var(--gn-pill);
   pointer-events: none;
 }
+@media (prefers-reduced-motion: no-preference) {
+  .gooey-nav__stage--fallback .gooey-nav__fallback,
+  .gooey-nav__stage--fallback .gooey-nav__list--active {
+    transition-property:
+      transform,
+      width,
+      clip-path,
+      opacity;
+    transition-duration:
+      var(--gn-time),
+      var(--gn-time),
+      var(--gn-time),
+      .18s;
+    transition-timing-function: cubic-bezier(.65, 0, .25, 1);
+  }
+}
 .gooey-nav__list {
   position: relative;
   display: flex;
@@ -1012,6 +1028,50 @@ a.chroma-card:focus-visible {
     display: block;
   }
 }
+.gooey-nav-mount .gooey-nav__list--active .gooey-nav__link {
+  color: var(--gn-active-ink);
+}
+.mobile-staggered-menu .sm-panel-item[aria-current=page] {
+  color: #c5a6ff;
+}
+.mobile-staggered-menu .sm-panel-list[data-numbering] .sm-panel-item::after {
+  right: .5em;
+}
+@media (min-width: 901px) and (max-width: 1160px) {
+  .gooey-nav-mount .gooey-nav {
+    --gn-x: 8px;
+  }
+}
+@media (min-width: 901px) and (max-width: 1024px), (max-width: 389px) {
+  .topbar .brand span {
+    display: none;
+  }
+}
+@media (max-width: 900px) {
+  .topbar .header-actions {
+    margin-right: 100px;
+  }
+  .topbar {
+    backdrop-filter: none;
+  }
+  .mobile-staggered-menu .staggered-menu-wrapper.fixed-wrapper {
+    width: 100%;
+    height: 100dvh;
+    overflow: clip;
+  }
+  .mobile-staggered-menu .staggered-menu-panel {
+    left: auto;
+  }
+  .mobile-staggered-menu .staggered-menu-panel,
+  .mobile-staggered-menu .sm-prelayers {
+    width: min(520px, 100%);
+  }
+}
+@media (max-width: 680px) {
+  .topbar .header-actions {
+    display: none;
+  }
+}
 .chroma-grid-inner:has(> .chroma-card:only-child) {
   grid-template-columns: minmax(0, 1fr);
 }
@@ -1022,6 +1082,29 @@ a.chroma-card:focus-visible {
   .chroma-grid-inner:has(> .chroma-card:only-child) .chroma-card {
     min-height: 270px;
   }
+}
+portfolio-folders {
+  display: block;
+}
+.folder-card {
+  min-width: 0;
+}
+.folder-link {
+  position: relative;
+  border: 0;
+  background: transparent;
+  color: #dcc5ff;
+  font: 600 15px var(--display);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.folder-link:hover {
+  color: #fff;
+}
+.folder-grid:empty {
+  display: none;
 }
 
 /* public/js/widgets/StaggeredMenu.css */

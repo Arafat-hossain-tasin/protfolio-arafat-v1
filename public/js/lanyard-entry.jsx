@@ -23,8 +23,7 @@ if (root) {
     intro: true
   };
   reactRoot.render(<Lanyard {...cardProps} />);
-  fetch('/api/site', { cache: 'no-store' })
-    .then(response => response.ok ? response.json() : null)
+  window.portfolioData
     .then(data => {
       const imageUrl = data?.profile?.imageUrl;
       const uploadedPortrait = imageUrl && imageUrl !== '/assets/arafat-hossain.jpg' ? imageUrl : '';

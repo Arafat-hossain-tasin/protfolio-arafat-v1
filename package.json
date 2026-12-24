@@ -11,7 +11,7 @@
     "start": "node server/index.js",
     "dev:server": "node --watch server/index.js",
     "build:lanyard": "esbuild public/js/lanyard-entry.jsx --bundle --outfile=public/js/lanyard.bundle.js --jsx=automatic --format=iife --target=es2020",
-    "build:widgets": "esbuild public/js/widgets-entry.jsx --bundle --outfile=public/js/widgets.bundle.js --jsx=automatic --format=iife --target=es2020"
+    "build:widgets": "esbuild public/js/widgets-entry.jsx --bundle --loader:.html=text --outfile=public/js/widgets.bundle.js --jsx=automatic --format=iife --target=es2020"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

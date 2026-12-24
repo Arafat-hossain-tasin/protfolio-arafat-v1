@@ -11,7 +11,46 @@
   color-scheme: dark;
 }
 
-html { scroll-padding-top: 86px; }
+html { scroll-padding-top: 86px; scrollbar-gutter: stable; }
+body { overflow-x: clip; }
+main[hidden], body:not(.portfolio-home) .ambient-canvas, #cv-link[hidden] { display: none; }
+main:focus { outline: none; }
+body:not(.preloader-active) .hero-copy > *, body:not(.preloader-active) .hero-visual { animation: none; }
+.topbar .header-repository[aria-current="page"] {
+  background: #c5a6ff;
+  border-color: #c5a6ff;
+  color: #180f22;
+}
+
+.repository-page { min-height: calc(100vh - 180px); padding-block: 70px; }
+.repository-page h1 { font-size: clamp(2.6rem, 6vw, 5rem); }
+.repository-page h1 span { color: #c3a3ff; }
+.repository-page > p { color: var(--muted); margin-top: 12px; }
+.repo-toolbar { display: flex; gap: 10px; margin: 30px 0 18px; }
+.repo-toolbar input, .repo-toolbar select {
+  background: #100b17;
+  border: 1px solid var(--line2);
+  border-radius: 8px;
+  color: white;
+  padding: 11px;
+}
+.repo-toolbar input { flex: 1; }
+.repo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; }
+.repo-item {
+  display: grid;
+  gap: 8px;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: linear-gradient(145deg, #171020, #0d0914);
+}
+.repo-item small { font: 500 .65rem var(--mono); color: #c3a3ff; }
+.repo-item p { color: var(--muted); font-size: .82rem; }
+.repo-item a { color: #d0b5ff; font-size: .76rem; font-weight: 700; }
+.repo-path { color: var(--muted); font: 500 .7rem var(--mono); margin-bottom: 12px; }
+@media (max-width: 600px) {
+  .repo-toolbar { flex-direction: column; }
+}
 body {
   background:
     radial-gradient(ellipse at 74% 28%, #31175366 0, transparent 31%),

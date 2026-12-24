@@ -1,7 +1,77 @@
 const $=s=>document.querySelector(s), esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-$('#year').textContent=new Date().getFullYear();
-const page=document.body.dataset.page;
 function card(item){return `<article class="entry-card"><p class="meta">${esc(item.meta||'')}</p><h3>${esc(item.title)}</h3><p>${esc(item.description||'')}</p>${item.url?`<a class="project-detail-link" href="${esc(item.url)}" target="_blank" rel="noreferrer">Learn more ↗</a>`:''}</article>`;}
 function skills(items){const root=$('#skill-list'),filter=$('#skill-filters');if(!root||!filter)return;const groups=['All',...new Set(items.map(x=>x.meta||'Other'))];filter.innerHTML=groups.map((g,i)=>`<button class="${i===0?'active':''}" data-filter="${esc(g)}">${esc(g)}</button>`).join('');const icons={'javascript':'🟨','js':'🟨','react':'⚛️','html':'🌐','css':'🎨','node':'🟢','python':'🐍','git':'🌿','sql':'🗄️','typescript':'🔷'};const draw=g=>root.innerHTML=items.filter(x=>g==='All'||(x.meta||'Other')===g).map(x=>{const key=x.title.toLowerCase();const icon=Object.entries(icons).find(([k])=>key.includes(k))?.[1]||'✦';return `<article class="skill-card"><span class="skill-symbol" aria-hidden="true">${icon}</span><strong>${esc(x.title)}</strong></article>`}).join('')||'<p class="empty">No skills added yet.</p>';draw('All');filter.addEventListener('click',e=>{const b=e.target.closest('[data-filter]');if(!b)return;filter.querySelectorAll('button').forEach(x=>x.classList.toggle('active',x===b));draw(b.dataset.filter);});}
-fetch('/api/site').then(r=>r.json()).then(data=>{const items=data.content||[];if(page==='about'){const about=items.find(x=>x.section==='about');if(about)$('#page-copy').textContent=about.description;const el=$('#page-list');el.innerHTML=[{title:'How I work',meta:'APPROACH',description:'Understand the context, identify a clear next step, build carefully, and keep improving from feedback.'},{title:'Outside the editor',meta:'PERSONAL',description:'I enjoy solving programming problems, learning new tools, and exploring ideas by building small experiments.'}].map(card).join('');}else if(page==='education'||page==='experience'){const el=$('#page-list');el.innerHTML=items.filter(x=>x.section===page).map(card).join('')||'<p class="empty">Details will be added here soon.</p>';}else if(page==='skills')skills(items.filter(x=>x.section==='skills'));else if(page==='projects'){const projects=items.filter(x=>x.section==='projects');const count=$('#project-count');if(count){const total=Math.max(1,projects.length);count.textContent=`${total} FEATURED PROJECT${total===1?'':'S'} · MOVE THE POINTER TO REVEAL`;}}else if(page==='contact'){const p=data.profile||{},socials={email:p.email?`mailto:${p.email}`:'',github:p.github||'',linkedin:p.linkedin||'',facebook:p.facebook||''};document.querySelectorAll('[data-social]').forEach(card=>{const key=card.dataset.social,url=socials[key]||'';if(!url){card.style.display='none';return;}card.href=url;card.target=key==='email'?'_self':'_blank';card.rel='noreferrer';card.querySelector('em').textContent=key==='email'?'Send me an email':'Open profile ↗';});}}).catch(()=>{});
-if(page==='contact')$('#contact-form').addEventListener('submit',async e=>{e.preventDefault();const form=e.currentTarget,v=new FormData(form);if(v.get('websiteUrl'))return;const type=v.get('kind')==='Project discussion'?'project':'hire';const details=type==='project'?{projectType:'Other',budget:'Flexible',timeline:'Flexible',description:v.get('message')}:{company:v.get('kind')==='Internship or opportunity'?'Opportunity inquiry':'Personal contact',role:v.get('kind'),employmentType:'Other',message:v.get('message')};const btn=form.querySelector('button');btn.disabled=true;try{const res=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({type,name:v.get('name'),email:v.get('replyEmail'),websiteUrl:v.get('websiteUrl'),details})});const result=await res.json();if(!res.ok)throw new Error(result.error||'Could not send.');$('#toast').textContent='Thanks — your message is in my workspace inbox.';$('#toast').classList.add('show');form.reset();}catch(err){$('#toast').textContent=err.message;$('#toast').classList.add('show');}finally{btn.disabled=false;setTimeout(()=>$('#toast').classList.remove('show'),3500);}});
+
+export function renderSubpages({ content, profile }) {
+  const about = content.find(item => item.section === 'about');
+  if (about) $('#page-copy').textContent = about.description;
+  $('#about-content [data-entry-list]').innerHTML = [
+    { title: 'How I work', meta: 'APPROACH', description: 'Understand the context, identify a clear next step, build carefully, and keep improving from feedback.' },
+    { title: 'Outside the editor', meta: 'PERSONAL', description: 'I enjoy solving programming problems, learning new tools, and exploring ideas by building small experiments.' }
+  ].map(card).join('');
+
+  for (const section of ['education', 'experience']) {
+    const entries = content.filter(item => item.section === section);
+    $(`#${section}-content [data-entry-list]`).innerHTML = entries.map(card).join('') ||
+      '<p class="empty">Details will be added here soon.</p>';
+  }
+  skills(content.filter(item => item.section === 'skills'));
+
+  const socials = {
+    email: profile.email && 'mailto:' + profile.email,
+    github: profile.github,
+    linkedin: profile.linkedin,
+    facebook: profile.facebook
+  };
+  document.querySelectorAll('[data-social]').forEach(link => {
+    const key = link.dataset.social;
+    if (!socials[key]) {
+      link.style.display = 'none';
+      return;
+    }
+    link.href = socials[key];
+    link.target = key === 'email' ? '_self' : '_blank';
+    link.rel = 'noreferrer';
+    link.querySelector('em').textContent = key === 'email' ? 'Send me an email' : 'Open profile ↗';
+  });
+}
+
+export function bindContactForm() {
+  const toast = $('#toast');
+  $('#contact-form').addEventListener('submit', async event => {
+    event.preventDefault();
+    const form = event.currentTarget;
+    const values = new FormData(form);
+    if (values.get('websiteUrl')) return;
+    const kind = values.get('kind');
+    const type = kind === 'Project discussion' ? 'project' : 'hire';
+    const details = type === 'project' ? {
+      projectType: 'Other', budget: 'Flexible', timeline: 'Flexible', description: values.get('message')
+    } : {
+      company: kind === 'Internship or opportunity' ? 'Opportunity inquiry' : 'Personal contact',
+      role: kind, employmentType: 'Other', message: values.get('message')
+    };
+    const button = form.querySelector('button');
+    button.disabled = true;
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          type, name: values.get('name'), email: values.get('replyEmail'),
+          websiteUrl: values.get('websiteUrl'), details
+        })
+      });
+      const result = await response.json();
+      if (!response.ok) throw new Error(result.error || 'Could not send.');
+      toast.textContent = 'Thanks — your message is in my workspace inbox.';
+      form.reset();
+    } catch (error) {
+      toast.textContent = error.message;
+    } finally {
+      button.disabled = false;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 3500);
+    }
+  });
+}

@@ -55415,6 +55415,7 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
       canvas.addEventListener("lostpointercapture", onPointerUp);
       canvas.addEventListener("touchstart", onTouchStart, { passive: false });
       const resize = () => {
+        if (!container.clientWidth || !container.clientHeight) return;
         view.width = Math.max(1, container.clientWidth);
         view.height = Math.max(1, container.clientHeight);
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -55490,7 +55491,7 @@ ${FOIL_FRAGMENT_HEAD}`).replace("#include <opaque_fragment>", `${FOIL_FRAGMENT_B
       intro: true
     };
     reactRoot.render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Lanyard_default, { ...cardProps }));
-    fetch("/api/site", { cache: "no-store" }).then((response) => response.ok ? response.json() : null).then((data) => {
+    window.portfolioData.then((data) => {
       const imageUrl = data?.profile?.imageUrl;
       const uploadedPortrait = imageUrl && imageUrl !== "/assets/arafat-hossain.jpg" ? imageUrl : "";
       reactRoot.render(/* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Lanyard_default, { ...cardProps, portraitImage: uploadedPortrait }));

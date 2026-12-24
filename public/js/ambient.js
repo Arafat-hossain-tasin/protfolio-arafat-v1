@@ -46,5 +46,15 @@
   function resize(){dpr=Math.min(devicePixelRatio||1,1.5);canvas.width=Math.round(innerWidth*dpr);canvas.height=Math.round(innerHeight*dpr);canvas.style.width=`${innerWidth}px`;canvas.style.height=`${innerHeight}px`;gl.viewport(0,0,canvas.width,canvas.height);gl.uniform2f(res,canvas.width,canvas.height);}
   addEventListener('pointermove',e=>{pointer=[e.clientX/innerWidth,1-e.clientY/innerHeight]},{passive:true});addEventListener('pointerleave',()=>{pointer=[-10,-10]});
   function draw(now){gl.uniform1f(tm,(now-start)/1000);gl.uniform2f(mouseLoc,pointer[0],pointer[1]);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);if(!document.hidden)frame=requestAnimationFrame(draw);}
-  addEventListener('resize',resize,{passive:true});document.addEventListener('visibilitychange',()=>{if(document.hidden)cancelAnimationFrame(frame);else frame=requestAnimationFrame(draw)});resize();frame=requestAnimationFrame(draw);
+  function updateVisibility() {
+    cancelAnimationFrame(frame);
+    if (!document.hidden && document.body.classList.contains('portfolio-home')) {
+      resize();
+      frame = requestAnimationFrame(draw);
+    }
+  }
+  addEventListener('resize', resize, { passive: true });
+  addEventListener('portfolio:page', updateVisibility);
+  document.addEventListener('visibilitychange', updateVisibility);
+  updateVisibility();
 })();

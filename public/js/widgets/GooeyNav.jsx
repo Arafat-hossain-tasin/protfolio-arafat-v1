@@ -223,7 +223,7 @@ const GooeyNav = ({
   style
 }) => {
   const [innerIndex, setInnerIndex] = useState(initialActiveIndex);
-  const current = Math.min(Math.max(0, activeIndex ?? innerIndex), Math.max(0, items.length - 1));
+  const current = activeIndex === -1 ? -1 : Math.min(Math.max(0, activeIndex ?? innerIndex), Math.max(0, items.length - 1));
   const stageRef = useRef(null);
   const canvasRef = useRef(null);
   const listRef = useRef(null);
@@ -265,11 +265,12 @@ const GooeyNav = ({
     const fallback = fallbackRef.current;
     if (!stage || !canvas || !list || !overlay || !fallback) return;
 
-    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const gl = canvas.getContext('webgl2', { alpha: true, premultipliedAlpha: true, antialias: false });
     const pipeline = gl ? build(gl) : null;
     fallback.style.display = pipeline ? 'none' : 'block';
     canvas.style.display = pipeline ? 'block' : 'none';
+    stage.classList.toggle('gooey-nav__stage--fallback', !pipeline);
 
     const view = { width: 0, height: 0 };
     let rects = [];
@@ -436,6 +437,21 @@ const GooeyNav = ({
     };
 
     const render = () => {
+      overlay.style.visibility = 'visible';
+      if (!pipeline || !gl) {
+        const box = shape(target, 1);
+        if (box) {
+          fallback.style.transform = `translate(${box.x}px, ${box.y}px)`;
+          fallback.style.width = `${box.w}px`;
+          fallback.style.height = `${box.h}px`;
+          const right = view.width - box.x - box.w;
+          const bottom = view.height - box.y - box.h;
+          overlay.style.clipPath = `inset(${box.y}px ${right}px ${bottom}px ${box.x}px round 999px)`;
+        }
+        overlay.style.opacity = fallback.style.opacity = box ? '1' : '0';
+        return;
+      }
+
       const s = settingsRef.current;
       const height = rects[target]?.h ?? rects[0]?.h ?? 36;
       const smooth = height * (0.18 + 0.5 * clamp01(s.gooeyness));
@@ -467,18 +483,6 @@ const GooeyNav = ({
         overlay.style.clipPath = `path('${pillPath(box.cx - box.hw, box.cy - box.hh, box.hw * 2, box.hh * 2)}')`;
       } else {
         overlay.style.clipPath = `path('${trace(boxes, blobs, smooth) || 'M0,0Z'}')`;
-      }
-      overlay.style.visibility = 'visible';
-
-      if (!pipeline || !gl) {
-        const box = shape(target, 1);
-        if (box) {
-          fallback.style.transform = `translate(${box.x.toFixed(2)}px, ${box.y.toFixed(2)}px)`;
-          fallback.style.width = `${box.w}px`;
-          fallback.style.height = `${box.h}px`;
-        }
-        fallback.style.opacity = box ? '1' : '0';
-        return;
       }
 
       let slot = 0;
@@ -578,7 +582,7 @@ const GooeyNav = ({
         }
       }
 
-      const zeta = reduced ? 1 : 1 - 0.72 * clamp01(s.wobble);
+      const zeta = reduced.matches ? 1 : 1 - 0.72 * clamp01(s.wobble);
       const omega = 26;
       const steps = Math.max(1, Math.ceil(dt / (1 / 240)));
       const h = dt / steps;
@@ -645,7 +649,7 @@ const GooeyNav = ({
 
     const go = (index, animate) => {
       if (index === target) return;
-      if (!rects[index] || !animate || reduced || target < 0) {
+      if (!rects[index] || !animate || reduced.matches || target < 0 || !pipeline) {
         settle(index);
         return;
       }
@@ -786,7 +790,7 @@ const GooeyNav = ({
   return (
     <nav
       className={`gooey-nav ${SIZES[size] ?? SIZES.md}${frame ? ' gooey-nav--framed' : ''} ${className}`.trim()}
-      style={{ ...THEMES[palette], '--gn-pill': pillColor, '--gn-active-ink': textColor, ...style }}
+      style={{ ...THEMES[palette], '--gn-pill': pillColor, '--gn-active-ink': textColor, '--gn-time': `${animationTime}ms`, ...style }}
     >
       {frame && <span className="gooey-nav__rim" />}
       <div ref={stageRef} className="gooey-nav__stage">

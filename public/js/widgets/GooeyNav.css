@@ -58,6 +58,15 @@
   pointer-events: none;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .gooey-nav__stage--fallback .gooey-nav__fallback,
+  .gooey-nav__stage--fallback .gooey-nav__list--active {
+    transition-property: transform, width, clip-path, opacity;
+    transition-duration: var(--gn-time), var(--gn-time), var(--gn-time), .18s;
+    transition-timing-function: cubic-bezier(.65,0,.25,1);
+  }
+}
+
 .gooey-nav__list {
   position: relative;
   display: flex;

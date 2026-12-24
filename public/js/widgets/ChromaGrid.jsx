@@ -262,7 +262,7 @@ export const ChromaGrid = ({
               data-chroma-area=""
               style={cardStyle}
               href={item.url}
-              target="_blank"
+              target={item.target ?? '_blank'}
               rel="noopener noreferrer"
             >
               {body}
