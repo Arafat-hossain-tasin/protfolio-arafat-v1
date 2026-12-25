@@ -1,6 +1,11 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
+  "outputDirectory": "public",
   "rewrites": [
+    {
+      "source": "/admin/portfolio",
+      "destination": "https://arafat-portfolio-api.onrender.com/admin/portfolio"
+    },
     {
       "source": "/admin",
       "destination": "https://arafat-portfolio-api.onrender.com/admin"

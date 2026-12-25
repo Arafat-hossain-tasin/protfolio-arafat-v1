@@ -1,0 +1,274 @@
+.editor,
+.editor .grid {
+  --gap: 14px;
+}
+.full {
+  grid-column: 1/-1;
+}
+hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+.record > svg {
+  color: var(--muted);
+}
+.copy {
+  flex: 1;
+  align-items: stretch;
+  display: grid;
+  text-align: left;
+  gap: 2px;
+  justify-content: stretch;
+}
+.copy:hover strong {
+  color: var(--blue);
+}
+strong {
+  font-weight: 570;
+}
+progress {
+  height: 5px;
+  background: #25324a;
+  width: 100%;
+  margin-top: 6px;
+  accent-color: #81a9ff;
+  border: 0;
+  border-radius: 6px;
+  overflow: hidden;
+}
+progress::-webkit-progress-bar {
+  background: #25324a;
+}
+progress::-webkit-progress-value {
+  background: #81a9ff;
+}
+.strike {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+.filters input {
+  flex: 2 1 170px;
+}
+.filters select {
+  flex: 1 1 110px;
+}
+dialog h3 {
+  margin: 17px 0 8px;
+}
+.editor textarea {
+  font-family: inherit;
+}
+
+.setup {
+  padding: 14px 18px;
+  border-radius: 12px;
+  background: #1c2943;
+  color: #bbd1ff;
+  font-size: 14px;
+}
+.conversation {
+  gap: 16px;
+}
+.welcome {
+  text-align: center;
+  margin: 10px auto;
+}
+.welcome > div:first-child {
+  position: relative;
+  height: 150px;
+  max-width: 300px;
+  margin: auto;
+}
+.welcome h2,
+.welcome .row {
+  justify-content: center;
+}
+.welcome .row {
+  margin-top: 18px;
+}
+.welcome button {
+  font-size: 13px;
+}
+.transcript {
+  max-height: 55dvh;
+  overflow: auto;
+  white-space: pre-wrap;
+  line-height: 1.7;
+}
+.transcript h3 {
+  color: var(--blue);
+}
+.question {
+  width: fit-content;
+  max-width: 90%;
+  margin: 15px 0 15px auto;
+  padding: 12px 17px;
+  background: #223760;
+  border-radius: 16px 16px 2px 16px;
+}
+.composer {
+  padding: 12px;
+  border-radius: 16px;
+  background: #0b111e;
+  border: 1px solid #334566;
+}
+.composer:focus-within {
+  border-color: #608bff;
+}
+.composer textarea {
+  background: none;
+  border: 0;
+  outline: none;
+  min-height: 72px;
+  padding: 6px;
+}
+.composer select {
+  flex: 1;
+  max-width: 250px;
+  padding: 8px;
+  font-size: 13px;
+}
+.composer .primary,
+.composer button:last-child {
+  margin-left: auto;
+}
+pre {
+  font-size: 13px;
+  white-space: pre-wrap;
+  max-height: 60vh;
+  background: #090e18;
+  padding: 16px;
+  overflow: auto;
+  border-radius: 12px;
+}
+.preview {
+  max-width: 100%;
+  max-height: 55vh;
+  margin: auto;
+}
+.call {
+  text-align: center;
+  gap: 15px;
+  background: radial-gradient(ellipse at 50% 30%, #16294b, #0d1423 65%);
+}
+.call .art {
+  height: clamp(230px, 40vh, 480px);
+}
+.call .row {
+  justify-content: center;
+}
+.call select {
+  width: auto;
+}
+.call small {
+  max-width: 650px;
+  margin: auto;
+}
+.call .transcript {
+  text-align: left;
+  max-height: 25vh;
+}
+.call canvas {
+  max-width: 100%;
+}
+.call .transcript b {
+  color: var(--blue);
+}
+.calendar {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin: 20px 0;
+}
+.calendar > div {
+  padding: 4px;
+  min-height: 75px;
+  background: #161f30;
+  border-radius: 5px;
+}
+.calendar .bare {
+  padding: 5px;
+  width: 100%;
+  justify-content: start;
+}
+.calendar .bare:hover {
+  color: var(--blue);
+}
+.event {
+  display: block;
+  width: 100%;
+  background: #263e72;
+  padding: 4px;
+  color: #cfddff;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  font-size: 12px;
+  white-space: nowrap;
+}
+.flow {
+  border-bottom: 1px solid var(--line);
+  padding: 12px 0;
+}
+.flow .record {
+  border: 0;
+}
+summary {
+  cursor: pointer;
+  color: var(--blue);
+  padding: 10px 0;
+}
+
+.notice {
+  position: relative;
+}
+.notice:after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  position: absolute;
+  right: 7px;
+  top: 6px;
+  border-radius: 50%;
+  background: #87c6ff;
+  pointer-events: none;
+}
+@media (max-width: 520px) {
+  .filters > select,
+  .filters > input {
+    flex-basis: 100%;
+  }
+  .hero .muted {
+    font-size: 11px;
+  }
+  .conversation > .filters > select {
+    flex-basis: calc(100% - 100px);
+  }
+  .conversation > .filters > button:not(.icon) {
+    width: 100%;
+  }
+  .calendar small {
+    font-size: 11px;
+  }
+  .top > div:first-child {
+    flex: 1;
+  }
+}
+@media (max-width: 360px) {
+  .hero button {
+    font-size: 12px;
+    padding: 9px 7px;
+  }
+  .quick button {
+    font-size: 13px;
+  }
+  .top h2 {
+    font-size: 13px;
+  }
+}
+
+.plan { --gap: 12px; }
+.plan p { max-width: 68ch; line-height: 1.6; }
+.plan .plan-connect { color: #121212; background: white; border-radius: 24px; padding: 12px 20px; }
+.plan .plan-connect:hover { background: #e6edff; }
+.plan select { margin-top: 6px; }

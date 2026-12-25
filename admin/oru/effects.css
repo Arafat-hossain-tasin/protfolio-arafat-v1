@@ -1,0 +1,4 @@
+/* Keep Tailwind resets out of the existing portfolio and workspace. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source(none);
+@source "./components";

@@ -10,12 +10,10 @@ services:
     envVars:
       - key: NODE_ENV
         value: production
-      - key: DATA_DIR
-        value: ./data
-      - key: UPLOAD_DIR
-        value: ./storage/uploads
-      - key: JWT_SECRET
-        generateValue: true
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        sync: false
       - key: ADMIN_EMAIL
         sync: false
       - key: ADMIN_PASSWORD

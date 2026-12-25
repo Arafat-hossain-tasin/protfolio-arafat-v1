@@ -1,0 +1,10 @@
+BEGIN IMMEDIATE;
+CREATE TABLE sessions(hash TEXT PRIMARY KEY, owner TEXT NOT NULL, expires INTEGER NOT NULL);
+CREATE TABLE records(id TEXT PRIMARY KEY, type TEXT NOT NULL, body TEXT NOT NULL CHECK(json_valid(body)), updated TEXT NOT NULL);
+CREATE INDEX records_type ON records(type,updated DESC);
+CREATE TABLE events(id INTEGER PRIMARY KEY, title TEXT NOT NULL, kind TEXT NOT NULL, time TEXT NOT NULL);
+CREATE TABLE turns(id INTEGER PRIMARY KEY, thread TEXT NOT NULL REFERENCES records(id) ON DELETE CASCADE, question TEXT NOT NULL, reply TEXT NOT NULL, attachment TEXT, time TEXT NOT NULL);
+CREATE INDEX turn_history ON turns(thread,id);
+CREATE TABLE runs(id INTEGER PRIMARY KEY, workflow TEXT NOT NULL, title TEXT NOT NULL, action TEXT NOT NULL, detail TEXT NOT NULL, status TEXT NOT NULL, time TEXT NOT NULL, error TEXT);
+PRAGMA user_version=2;
+COMMIT;

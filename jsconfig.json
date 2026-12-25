@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": { "@/*": ["./admin/oru/*"] },
+    "jsx": "react-jsx"
+  },
+  "include": ["admin/oru/**/*"]
+}
