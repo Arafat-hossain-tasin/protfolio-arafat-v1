@@ -49,7 +49,6 @@ chat.post('/:id', limit, async (req, res) => {
     req.body,
   );
   const caps = capabilities();
-  if (caps.free && !caps.chat) fail(409, 'Connect OpenRouter in Settings.');
   if (!caps.chat) fail(503, 'Set ORU_API_KEY and ORU_MODEL on the server to enable chat.');
   const messages = [
     {

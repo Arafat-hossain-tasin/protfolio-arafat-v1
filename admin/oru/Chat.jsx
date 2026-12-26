@@ -15,8 +15,7 @@ import {
 import { api, Busy, Icon, Dialog } from './common';
 import { ManageUsage } from './ChatPlan';
 import { Orb } from './Orb';
-export function Setup({local,free}) {
-  if(free)return <div className="setup"><strong>Free AI</strong><p><a className="link" href="#settings">Connect OpenRouter in Settings</a> to start chatting. No credit purchase required.</p></div>;
+export function Setup({local}) {
   return (
     <div className="setup">
       <b>Chat setup required</b>
@@ -114,7 +113,7 @@ export function Chat({ data, refresh, edit, notify, studio = 'ai', intent = {}, 
   async function send() {
     const question = draft.trim();
     if (busy || !question || !data.ai.chat) return;
-    if (file && data.ai.free && !confirm('Send document text to OpenRouter and the model provider? They may retain this content.'))return;
+    if (file && data.ai.free && !confirm('Send document text to '+data.ai.free.provider+' and the model provider? Avoid sharing confidential information.'))return;
     wait(true);
     fail('');
     queue(question);
@@ -186,7 +185,7 @@ export function Chat({ data, refresh, edit, notify, studio = 'ai', intent = {}, 
         )}
       </div>
       {children?.(preset, attach)}
-      {!data.ai.chat && <Setup local={!!data.ai.plan} free={data.ai.free} />}
+      {!data.ai.chat && <Setup local={!!data.ai.plan} />}
       {!turns.length && !pending && main && (
         <div className="welcome">
           <div>
@@ -253,7 +252,7 @@ export function Chat({ data, refresh, edit, notify, studio = 'ai', intent = {}, 
       </div>
       {error && <p role="alert">{error}</p>}
       {data.ai.plan?.connected && <small className="row">Using ChatGPT plan · <ManageUsage /></small>}
-      {data.ai.free?.connected && <small className="row">{data.ai.free.model} · Prompts may be retained. <a href="#settings" className="link">Details</a></small>}
+      {data.ai.free && <small className="row">{data.ai.free.model} · {data.ai.free.provider} receives your chat. <a href="#settings" className="link">Details</a></small>}
       <div className="composer">
         <textarea
           ref={area}

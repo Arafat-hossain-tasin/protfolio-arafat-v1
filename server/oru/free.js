@@ -7,8 +7,8 @@ import { fail } from './store.js';
 
 const secret = process.env.ORU_CONNECTION_SECRET || '';
 const enabled = /^[0-9a-f]{64}$/i.test(secret) && (db.postgres || process.env.NODE_ENV === 'test');
-const endpoint = 'https://openrouter.ai/api/v1';
-const model = 'nvidia/nemotron-3.5-lightning:free';
+const openRouter = 'https://openrouter.ai/api/v1';
+const grexLabs = 'https://www.grexlabs.in/api/v1';
 const random = () => randomBytes(32).toString('base64url');
 const encryptionKey = Buffer.from(secret, 'hex');
 const pending = new Map();
@@ -21,7 +21,9 @@ if (enabled) {
 }
 export function freeStatus() {
   if (!enabled) return null;
-  return { connected, model: 'Nemotron 3.5 Lightning Free' };
+  return connected
+    ? { connected, provider: 'OpenRouter', model: 'Nemotron 3.5 Lightning Free' }
+    : { connected, provider: 'GrexLabs', model: 'Gemma 4 31B Free' };
 }
 export const freeRouter = Router();
 freeRouter.use((req, res, next) => {
@@ -56,7 +58,7 @@ freeRouter.post('/finish', async (req, res) => {
   )
     fail(400, 'This approval expired. Connect OpenRouter again.');
   pending.delete(session);
-  const result = await fetch(endpoint + '/auth/keys', {
+  const result = await fetch(openRouter + '/auth/keys', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     redirect: 'error',
@@ -84,13 +86,26 @@ freeRouter.post('/disconnect', async (req, res) => {
   res.json({ ok: true });
 });
 
-export async function freeChat(messages, signal) {
+async function openRouterHeaders() {
   const row = await db.get('SELECT secret FROM oru_connections WHERE owner=?', adminEmail);
   if (!row) fail(409, 'Connect OpenRouter in Settings.');
   const opened = await compactDecrypt(row.secret, encryptionKey).catch(() => null);
   if (!opened) fail(409, 'Reconnect OpenRouter in Settings.');
   const credential = JSON.parse(Buffer.from(opened.plaintext).toString());
   if (credential.owner !== adminEmail) fail(409, 'Connect your own OpenRouter account in Settings.');
+  return {
+    Authorization: 'Bearer ' + credential.key,
+    'HTTP-Referer': 'https://protfolio-arafat.vercel.app',
+    'X-OpenRouter-Title': 'ORU Workspace',
+  };
+}
+
+export async function freeChat(messages, signal) {
+  if (!enabled) fail(409, 'Free chat is not enabled.');
+  // Pick one provider for the entire turn. Never forward a failed prompt elsewhere.
+  const useAccount = connected;
+  const endpoint = useAccount ? openRouter : grexLabs;
+  const model = useAccount ? 'nvidia/nemotron-3.5-lightning:free' : 'google/gemma-4-31b-it:free';
   const catalog = await fetch(endpoint + '/models', {
     redirect: 'error',
     signal: AbortSignal.any([signal, AbortSignal.timeout(10000)]),
@@ -108,10 +123,8 @@ export async function freeChat(messages, signal) {
   const result = await fetch(endpoint + '/chat/completions', {
     method: 'POST',
     headers: {
-      Authorization: 'Bearer ' + credential.key,
       'Content-Type': 'application/json',
-      'HTTP-Referer': 'https://protfolio-arafat.vercel.app',
-      'X-OpenRouter-Title': 'ORU Workspace',
+      ...(useAccount ? await openRouterHeaders() : {}),
     },
     redirect: 'error',
     signal: AbortSignal.any([signal, AbortSignal.timeout(90000)]),
@@ -120,12 +133,12 @@ export async function freeChat(messages, signal) {
       messages,
       max_tokens: 4096,
       stream: false,
-      provider: { max_price: { prompt: 0, completion: 0, request: 0 } },
+      ...(useAccount ? { provider: { max_price: { prompt: 0, completion: 0, request: 0 } } } : {}),
     }),
   });
   if (result.status === 429) fail(429, 'Free model limit reached. Please try later.');
-  if (result.status === 401) fail(409, 'Reconnect OpenRouter in Settings.');
-  if (result.status === 403)
+  if (useAccount && result.status === 401) fail(409, 'Reconnect OpenRouter in Settings.');
+  if (useAccount && result.status === 403)
     fail(409, 'OpenRouter blocked this request. Review your model privacy settings.');
   if (!result.ok) fail(409, 'Free AI is unavailable right now. No paid fallback is configured.');
   const choice = (await result.json()).choices?.[0];

@@ -22,7 +22,7 @@ export const capabilities = () => {
     plan,
     free,
     ...(free
-      ? { chat: free.connected, vision: false }
+      ? { chat: true, vision: false }
       : plan?.connected || plan?.locked
         ? { chat: Boolean(plan.model), vision: true }
         : {

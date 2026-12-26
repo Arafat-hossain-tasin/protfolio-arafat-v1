@@ -66,6 +66,37 @@ test('owner authorizes OpenRouter once, only free requests can run and disconnec
   assert.equal((await ask()).status, 409);
   assert.equal(calls, 1);
   assert.equal((await post('free/disconnect')).status, 200);
-  assert.equal((await status()).chat, false);
+  const online = await status();
+  assert.equal(online.chat, true);
+  assert.equal(online.free.provider, 'GrexLabs');
+  assert.equal(online.free.connected, false);
+  let keylessCalls = 0;
+  globalThis.fetch = async (u, opt) => {
+    const uri = String(u);
+    if (uri.startsWith(url)) return native(u, opt);
+    assert.equal(opt?.headers?.Authorization, undefined);
+    assert.equal(opt?.redirect, 'error');
+    if (uri === 'https://www.grexlabs.in/api/v1/models') {
+      return Response.json({
+        data: [
+          { id: 'google/gemma-4-31b-it:free', pricing: { prompt: paid ? '1' : '0', completion: '0' } },
+        ],
+      });
+    }
+    assert.equal(uri, 'https://www.grexlabs.in/api/v1/chat/completions');
+    const body = JSON.parse(opt.body);
+    assert.equal(body.model, 'google/gemma-4-31b-it:free');
+    assert.match(body.messages[0].content, /marketing/);
+    assert.doesNotMatch(JSON.stringify(opt), /private-fixture/);
+    keylessCalls++;
+    return Response.json({ choices: [{ finish_reason: 'stop', message: { content: 'বাংলা উত্তর' } }] });
+  };
+  assert.equal((await ask()).status, 409);
+  assert.equal(keylessCalls, 0);
+  paid = false;
+  assert.equal((await (await ask()).json()).reply, 'বাংলা উত্তর');
+  assert.equal(keylessCalls, 1);
+  assert.equal((await request('/api/oru/chat/' + id, { question: 'Test' }, 'POST')).status, 401);
+  assert.equal(keylessCalls, 1);
   assert.equal((await db.all('SELECT * FROM oru_connections')).length, 0);
 });
