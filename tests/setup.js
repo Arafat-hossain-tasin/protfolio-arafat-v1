@@ -14,7 +14,7 @@ Object.assign(process.env, {
   ADMIN_PASSWORD: owner.password,
   ORU_REALTIME_KEY: '',
   ORU_REALTIME_MODEL: '',
-  ORU_API_KEY: '', ORU_VERCEL_GATEWAY:'false',
+  ORU_API_KEY: '',
   ORU_MODEL: '',
   ORU_URL: '',
   ORU_NAME: 'Arafat',

@@ -1,3 +1,4 @@
+import {freeRouter} from './free.js';
 import { registry } from './connectors.js';
 import { z } from 'zod';
 import { automation, policy, trigger, reviewCampaign, invalidate } from './actions.js';
@@ -8,6 +9,7 @@ import { Router } from 'express';
 import { db, log, getSiteState } from '../db.js';
 import { parse, list, find, put, remove, fail, schemas, atomic } from './store.js';
 const router = Router();
+router.use('/free',freeRouter);
 router.use('/files', files);
 router.use('/chat', chat);
 router.use('/actions', automation);

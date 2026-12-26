@@ -1,4 +1,4 @@
-import { gatewayChat } from './gateway.js';
+import { freeStatus, freeChat } from './free.js';
 import { planChat, planStatus } from './plan.js';
 import { fail } from './store.js';
 export const identity =
@@ -15,20 +15,16 @@ export const studios = {
     'Produce a growth report from supplied metrics. Compare channels, audience hypotheses, conversion gaps, controlled experiments and measurable next steps. Never guarantee growth or spend money.',
 };
 const env = process.env;
-const gatewayEnabled = () => env.ORU_VERCEL_GATEWAY === 'true' && !(env.ORU_API_KEY && env.ORU_MODEL);
 export const capabilities = () => {
   const plan = planStatus();
+  const free = freeStatus();
   return {
     plan,
-    ...(plan?.connected || plan?.locked
-      ? { chat: Boolean(plan.model), vision: true }
-      : gatewayEnabled()
-        ? {
-            chat: true,
-            vision: false,
-            provider: 'Vercel AI Gateway',
-            model: 'Nemotron 3.5 Lightning Free',
-          }
+    free,
+    ...(free
+      ? { chat: free.connected, vision: false }
+      : plan?.connected || plan?.locked
+        ? { chat: Boolean(plan.model), vision: true }
         : {
             chat: Boolean(env.ORU_API_KEY && env.ORU_MODEL),
             vision: env.ORU_VISION === 'true',
@@ -57,8 +53,8 @@ async function upstream(url, key, body, headers, signal) {
 }
 export const providers = {
   async chat(messages, signal) {
+    if (freeStatus()) return freeChat(messages, signal);
     if (planStatus()?.connected) return planChat(messages, signal);
-    if (gatewayEnabled()) return gatewayChat(messages, signal);
     const raw = await upstream(
       env.ORU_URL || 'https://api.openai.com/v1/chat/completions',
       env.ORU_API_KEY,

@@ -12,7 +12,6 @@ import uploadRoutes from './routes/uploads.js';
 import contactRoutes from './routes/contact.js';
 import { requireAdmin } from './middleware/auth.js';
 import { callback, planRouter } from './oru/plan.js';
-import { claim } from './oru/gateway.js';
 import oru from './oru/router.js';
 import { db } from './db.js';
 
@@ -78,7 +77,6 @@ app.get('/api/health', async (_req, res) => {
     workspace: 'oru',
   });
 });
-app.post('/api/gateway/claim',claim);
 app.get('/auth/callback', callback);
 app.use('/api/oru/chatgpt', requireAdmin, planRouter);
 app.use('/api/oru', requireAdmin, oru);

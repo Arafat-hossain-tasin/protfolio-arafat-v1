@@ -49,6 +49,7 @@ chat.post('/:id', limit, async (req, res) => {
     req.body,
   );
   const caps = capabilities();
+  if (caps.free && !caps.chat) fail(409, 'Connect OpenRouter in Settings.');
   if (!caps.chat) fail(503, 'Set ORU_API_KEY and ORU_MODEL on the server to enable chat.');
   const messages = [
     {
@@ -69,7 +70,13 @@ chat.post('/:id', limit, async (req, res) => {
     const doc = await documentData(file);
     attachment = doc.title;
     if (doc.mime.startsWith('image/')) {
-      if (!caps.vision) fail(400, caps.provider ? 'This free model supports text and readable documents only.' : 'Enable ORU_VISION with a vision model for images.');
+      if (!caps.vision)
+        fail(
+          400,
+          caps.free
+            ? 'The free model accepts text and readable documents only.'
+            : 'Enable ORU_VISION with a vision model for images.',
+        );
       content = [
         { type: 'text', text: question },
         {

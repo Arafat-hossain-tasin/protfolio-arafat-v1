@@ -154,10 +154,10 @@ export function Voice({ data, go, edit, refresh, notify, intent }) {
         )}
       </div>
       {error && <p role="alert">{error}</p>}
-      {!live && data.ai.provider && <small>Voice transcripts go to {data.ai.model}. NVIDIA may retain prompts and replies.</small>}
+      {!live && data.ai.free?.connected && <small>Voice transcripts go to OpenRouter and the model provider. They may retain them.</small>}
       {!live && !data.ai.chat && (
         <p className="alert">
-          Set ORU_API_KEY and ORU_MODEL for browser voice, or configure realtime credentials in .env.
+          {data.ai.free?<a className="link" href="#settings">Connect OpenRouter in Settings to use browser voice.</a>:'Set ORU_API_KEY and ORU_MODEL for browser voice, or configure realtime credentials in .env.'}
         </p>
       )}
       <small>

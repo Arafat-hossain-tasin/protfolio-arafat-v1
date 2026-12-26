@@ -1,7 +1,6 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "outputDirectory": "public",
-  "functions": {"api/oru-inference.js":{"maxDuration":90}},
   "rewrites": [
     {
       "source": "/admin/portfolio",
@@ -12,8 +11,8 @@
       "destination": "https://arafat-portfolio-api.onrender.com/admin"
     },
     {
-      "source": "/api/:group(auth|oru|ui|site|health|admin|contact|uploads)/:path*",
-      "destination": "https://arafat-portfolio-api.onrender.com/api/:group/:path*"
+      "source": "/api/:path*",
+      "destination": "https://arafat-portfolio-api.onrender.com/api/:path*"
     }
   ]
 }

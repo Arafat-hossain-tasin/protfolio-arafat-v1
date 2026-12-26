@@ -1,3 +1,4 @@
+import { FreeChat } from './FreeChat';
 import { ChatPlan } from './ChatPlan';
 import { Marketing } from './Marketing';
 import { Automation } from './Automation';
@@ -188,11 +189,7 @@ function App() {
           <p>Signed in as {data.name}. Sessions expire after eight hours.</p>
           {portfolio}
           {data.ai.plan && <ChatPlan plan={data.ai.plan} refresh={refresh} />}
-          {data.ai.provider ? <section className="setup stack">
-            <strong>{data.ai.model} · {data.ai.provider}</strong>
-            <p>Works online without your PC. No paid model fallback. Recent chat and selected document text go through Vercel AI Gateway to NVIDIA, which may retain prompts and replies for model improvement. Avoid sensitive data.</p>
-            <a className="link" href="https://vercel.com/ai-gateway/models/nvidia/nemotron-3.5-lightning-free" target="_blank" rel="noreferrer">Model details and privacy</a>
-          </section> : data.ai.plan?.connected ? null : !data.ai.chat ? (
+          {data.ai.free ? <FreeChat free={data.ai.free} refresh={refresh}/> : data.ai.plan?.connected ? null : !data.ai.chat ? (
             <Setup />
           ) : (
             <p>Chat provider configured · {data.ai.vision ? 'Image input enabled' : 'Text only'}</p>
