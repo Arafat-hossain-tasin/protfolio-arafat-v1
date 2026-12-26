@@ -23,7 +23,12 @@ export const capabilities = () => {
     ...(plan?.connected || plan?.locked
       ? { chat: Boolean(plan.model), vision: true }
       : gatewayEnabled()
-        ? { chat: true, vision: true, provider: 'Vercel AI Gateway', model: 'GPT-4.1 mini' }
+        ? {
+            chat: true,
+            vision: false,
+            provider: 'Vercel AI Gateway',
+            model: 'Nemotron 3.5 Lightning Free',
+          }
         : {
             chat: Boolean(env.ORU_API_KEY && env.ORU_MODEL),
             vision: env.ORU_VISION === 'true',

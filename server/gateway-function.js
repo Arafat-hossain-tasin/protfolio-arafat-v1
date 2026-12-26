@@ -14,6 +14,16 @@ export async function infer(ticket, getToken) {
   if (!source.ok) return reject(403);
   const { messages } = await source.json();
   if (!Array.isArray(messages) || !messages.length) return reject(403);
+  const model = 'nvidia/nemotron-3.5-lightning-free';
+  const catalog = await fetch('https://ai-gateway.vercel.sh/v1/models', {
+    signal: AbortSignal.timeout(8000),
+    redirect: 'error',
+    cache: 'no-store',
+  });
+  if (!catalog.ok) return reject(503);
+  const pricing = (await catalog.json()).data?.find((item) => item.id === model)?.pricing;
+  const zero = (p) => p === '0' || p === 0;
+  if (!zero(pricing?.input) || !zero(pricing?.output)) return reject(402);
   const token = await getToken();
   if (!token) return reject(503);
   const response = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
@@ -21,7 +31,7 @@ export async function infer(ticket, getToken) {
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
     redirect: 'error',
     signal: AbortSignal.timeout(70000),
-    body: JSON.stringify({ model: 'openai/gpt-4.1-mini', messages, max_tokens: 2400, stream: false }),
+    body: JSON.stringify({ model, messages, max_tokens: 4096, stream: false }),
   });
   if (!response.ok) {
     console.error('AI Gateway HTTP status', response.status);

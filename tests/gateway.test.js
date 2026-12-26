@@ -23,7 +23,8 @@ test('online chat requires the owner, keeps credentials private, and only saves 
   assert.equal((await request('/api/oru/chat/' + id, { question: 'private' }, 'POST')).status, 401);
   assert.equal((await request('/api/gateway/claim', { ticket: 'invalid' }, 'POST')).status, 403);
   const { infer } = await import('../server/gateway-function.js');
-  let stopped = false,
+  let paid = false,
+    stopped = false,
     received;
   globalThis.fetch = async (input, options) => {
     const uri = String(input);
@@ -37,6 +38,16 @@ test('online chat requires the owner, keeps credentials private, and only saves 
     }
     if (uri === 'https://arafat-portfolio-api.onrender.com/api/gateway/claim') {
       return request('/api/gateway/claim', JSON.parse(options.body), 'POST');
+    }
+    if (uri === 'https://ai-gateway.vercel.sh/v1/models') {
+      return Response.json({
+        data: [
+          {
+            id: 'nvidia/nemotron-3.5-lightning-free',
+            pricing: { input: paid ? '0.002' : '0', output: '0' },
+          },
+        ],
+      });
     }
     assert.equal(uri, 'https://ai-gateway.vercel.sh/v1/chat/completions');
     assert.equal(options.headers.Authorization, 'Bearer fixture-only');
@@ -58,8 +69,15 @@ test('online chat requires the owner, keeps credentials private, and only saves 
   const answer = await ask();
   assert.equal(answer.status, 200);
   assert.equal((await answer.json()).reply, 'A marketing draft.');
+  assert.equal(received.model, 'nvidia/nemotron-3.5-lightning-free');
+  assert.equal(status.ai.vision, false);
   assert.match(received.messages[0].content, /marketing/);
   assert.equal(received.messages.at(-1).content, 'campaign');
+  paid = true;
+  received = null;
+  assert.equal((await ask()).status, 402);
+  assert.equal(received, null);
+  paid = false;
   stopped = true;
   const error = await ask();
   assert.equal(error.status, 402);

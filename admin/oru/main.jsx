@@ -190,8 +190,8 @@ function App() {
           {data.ai.plan && <ChatPlan plan={data.ai.plan} refresh={refresh} />}
           {data.ai.provider ? <section className="setup stack">
             <strong>{data.ai.model} · {data.ai.provider}</strong>
-            <p>Live chat is available across your workspace. Prompts, recent messages and selected files go through Vercel AI Gateway to OpenAI. Usage counts toward your Vercel credits.</p>
-            <a className="link" href="https://vercel.com/dashboard/ai-gateway" target="_blank" rel="noreferrer">Review AI usage</a>
+            <p>Works online without your PC. No paid model fallback. Recent chat and selected document text go through Vercel AI Gateway to NVIDIA, which may retain prompts and replies for model improvement. Avoid sensitive data.</p>
+            <a className="link" href="https://vercel.com/ai-gateway/models/nvidia/nemotron-3.5-lightning-free" target="_blank" rel="noreferrer">Model details and privacy</a>
           </section> : data.ai.plan?.connected ? null : !data.ai.chat ? (
             <Setup />
           ) : (

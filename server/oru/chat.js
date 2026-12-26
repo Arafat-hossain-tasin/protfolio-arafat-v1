@@ -69,7 +69,7 @@ chat.post('/:id', limit, async (req, res) => {
     const doc = await documentData(file);
     attachment = doc.title;
     if (doc.mime.startsWith('image/')) {
-      if (!caps.vision) fail(400, 'Enable ORU_VISION with a vision model for images.');
+      if (!caps.vision) fail(400, caps.provider ? 'This free model supports text and readable documents only.' : 'Enable ORU_VISION with a vision model for images.');
       content = [
         { type: 'text', text: question },
         {

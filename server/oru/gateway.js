@@ -30,8 +30,10 @@ export async function gatewayChat(messages, signal) {
   } finally {
     jobs.delete(ticket);
   }
-  if (response.status === 402) fail(402, 'AI Gateway credits are unavailable. Check your Vercel usage.');
+  if (response.status === 402)
+    fail(402, 'Free AI is unavailable right now. No paid model will be used.');
   if (response.status === 429) fail(429, 'The AI model is busy. Please retry in a minute.');
+  if (response.status === 422) fail(409, 'The free model did not finish. Try a shorter question.');
   if (!response.ok) fail(409, 'The AI service could not complete this request. Please try again.');
   const { reply } = await response.json();
   if (typeof reply !== 'string' || !reply.trim() || reply.length > 40000)
