@@ -251,6 +251,7 @@ export function Chat({ data, refresh, edit, notify, studio = 'ai', intent = {}, 
       </div>
       {error && <p role="alert">{error}</p>}
       {data.ai.plan?.connected && <small className="row">Using ChatGPT plan · <ManageUsage /></small>}
+      {data.ai.provider && <small className="row">{data.ai.model} · {data.ai.provider} · <a className="link" href="#settings">Usage</a></small>}
       <div className="composer">
         <textarea
           ref={area}

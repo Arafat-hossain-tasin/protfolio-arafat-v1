@@ -1,3 +1,4 @@
+import { gatewayChat } from './gateway.js';
 import { planChat, planStatus } from './plan.js';
 import { fail } from './store.js';
 export const identity =
@@ -14,16 +15,19 @@ export const studios = {
     'Produce a growth report from supplied metrics. Compare channels, audience hypotheses, conversion gaps, controlled experiments and measurable next steps. Never guarantee growth or spend money.',
 };
 const env = process.env;
+const gatewayEnabled = () => env.ORU_VERCEL_GATEWAY === 'true' && !(env.ORU_API_KEY && env.ORU_MODEL);
 export const capabilities = () => {
   const plan = planStatus();
   return {
     plan,
     ...(plan?.connected || plan?.locked
       ? { chat: Boolean(plan.model), vision: true }
-      : {
-          chat: Boolean(env.ORU_API_KEY && env.ORU_MODEL),
-          vision: env.ORU_VISION === 'true',
-        }),
+      : gatewayEnabled()
+        ? { chat: true, vision: true, provider: 'Vercel AI Gateway', model: 'GPT-4.1 mini' }
+        : {
+            chat: Boolean(env.ORU_API_KEY && env.ORU_MODEL),
+            vision: env.ORU_VISION === 'true',
+          }),
     realtime: Boolean(env.ORU_REALTIME_KEY && env.ORU_REALTIME_MODEL),
   };
 };
@@ -49,6 +53,7 @@ async function upstream(url, key, body, headers, signal) {
 export const providers = {
   async chat(messages, signal) {
     if (planStatus()?.connected) return planChat(messages, signal);
+    if (gatewayEnabled()) return gatewayChat(messages, signal);
     const raw = await upstream(
       env.ORU_URL || 'https://api.openai.com/v1/chat/completions',
       env.ORU_API_KEY,

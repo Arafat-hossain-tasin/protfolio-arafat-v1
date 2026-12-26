@@ -188,7 +188,11 @@ function App() {
           <p>Signed in as {data.name}. Sessions expire after eight hours.</p>
           {portfolio}
           {data.ai.plan && <ChatPlan plan={data.ai.plan} refresh={refresh} />}
-          {data.ai.plan?.connected ? null : !data.ai.chat ? (
+          {data.ai.provider ? <section className="setup stack">
+            <strong>{data.ai.model} · {data.ai.provider}</strong>
+            <p>Live chat is available across your workspace. Prompts, recent messages and selected files go through Vercel AI Gateway to OpenAI. Usage counts toward your Vercel credits.</p>
+            <a className="link" href="https://vercel.com/dashboard/ai-gateway" target="_blank" rel="noreferrer">Review AI usage</a>
+          </section> : data.ai.plan?.connected ? null : !data.ai.chat ? (
             <Setup />
           ) : (
             <p>Chat provider configured · {data.ai.vision ? 'Image input enabled' : 'Text only'}</p>
