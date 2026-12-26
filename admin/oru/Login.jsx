@@ -12,7 +12,7 @@ export function Login({ configured }) {
     fail('');
     try {
       await api('auth/login', Object.fromEntries(new FormData(e.currentTarget)));
-      location.replace('/admin' + location.hash);
+      location.reload();
     } catch (err) {
       fail(err.message);
       wait(false);

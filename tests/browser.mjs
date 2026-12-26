@@ -15,7 +15,7 @@ try {
   p.setDefaultTimeout(4500);
   const click = (name) => p.getByRole('button', { name, exact: true }).first().click();
   const fill = (name, value) => p.locator('[name="' + name + '"]').fill(value);
-  await p.goto(url + '/admin');
+  await p.goto(url + '/admin#overview');
   await p.locator('.gate .world canvas').waitFor();
   await p.locator('.entry .wash').waitFor();
   await fill('email', owner.email);
